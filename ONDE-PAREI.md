@@ -1,4 +1,6 @@
-# lucas-portela (BJJ Replay) — onde parei (27/11/2026 ~14:50, cochilo)
+# lucas-portela (BJJ Replay) — onde parei (28/11/2026 ~14:15, cochilo)
+> 28/11 rodada 14h (interna, sem contato com o Lucas): informe do P1125-2 digitado no p:gerente-atendimento 14:01:50 (digitado.tsv; porteiro FALHA→ENTREGAR; leitura não confirmada, NÃO reenviar). RESUMO do atendimento (~/atendimento/atendimento-lucas-portela/RESUMO.md, linha 00b) atualizado: P1125-1 no-ar (reunião 27/11 12:20 com o Lucas sozinho → orçamento Sanny), dois degraus, vez nos vencidos.
+> PENDENTE: P1125-2 vencido (26/11 20:05) = Josué: conta de pagamento do checkout (botão href=# em vademecum-trabalhista/site/index.html:46) + ok do escopo sem agente; depois a sessão com lease confirma o degrau 1 com o Lucas. P1127-1/2/3 aguardando o Lucas (PDF enviado 27/11 14:32). Prometido com hora: só o job 02/12 09:00 (P1028-1/P1114-1/P1116-1). PRÓXIMO: nenhum toque no Lucas; só agir se ele escrever ou o Josué decidir.
 > FEITO hoje (Sanny, cliente do Lucas): orçamento texto 13:13 (P1127-1); 13:47 lembrete do CRM no painel/etapa 2; 14:13 API oficial da Meta no nome do Sanny pago por uso (P1127-2; agente de IA incluso na etapa 2, Josué 13:48); 14:3x PDF 'Proposta Sanny.pdf' com telas e VALORES EM BRANCO enviado (P1127-3 prévia, líder+revisar APROVADO).
 > PENDENTE / CLIENTE ESPERA: nada nosso. Esperamos o Lucas comentar o PDF e apresentar ao Sanny. Sem prazo dele.
 > Promessas com hora: nenhuma nova; segue job 02/12 09:00 (P1028-1/P1114-1/P1116-1 com o Josué).
