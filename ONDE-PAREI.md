@@ -79,3 +79,6 @@
 
 ## NÃO FAZER
 - Falar valor por iniciativa própria, se passar por cliente, mandar demo de outra cliente, reverter por git no servidor sem backup, mandar "só passando", contornar esteira/Guarda, publicar o checkout.
+
+## Rodada interna 30/11 07:51
+- P1028-1, P1114-1, P1116-1: prazos vigentes já futuros no livro (01/12 18:00 e 03/12 18:00). Sem entrega integral, sem prova verificável, sem aceite específico, sem retorno do dono nem do Lucas (nenhum contexto novo após 27/11). Bloqueio inalterado: decisão do dono (chamado 20261127-081758-94ffb1). Pausas preservadas; sem contato, sem retomada, nada enviado.
