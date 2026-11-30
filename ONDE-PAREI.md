@@ -82,3 +82,8 @@
 
 ## Rodada interna 30/11 07:51
 - P1028-1, P1114-1, P1116-1: prazos vigentes já futuros no livro (01/12 18:00 e 03/12 18:00). Sem entrega integral, sem prova verificável, sem aceite específico, sem retorno do dono nem do Lucas (nenhum contexto novo após 27/11). Bloqueio inalterado: decisão do dono (chamado 20261127-081758-94ffb1). Pausas preservadas; sem contato, sem retomada, nada enviado.
+
+## Cochilo 30/11 (após a daily)
+- Pendente: P1028-1, P1114-1, P1116-1 com o dono (chamado 20261127-081758-94ffb1). Ata 30/11: dono silencioso não destrava por ordem do gerente; NÃO cobrar o Lucas nem o gerente fora do job. Sem decisão nova.
+- Prometido com hora: 02/12 09:00 job 20261202-0900 pausa os 3 pedidos com nota se o dono calar. Ao Lucas nada prometido. (p_bjj.md da daily cita cobrança ao gerente: descartada pela ata.)
+- Próximo passo: só agir se Lucas escrever (zap --seco, sem prefixo "Claude:", lease; confirmar no zap log antes de dizer que saiu) ou na execução do job de 02/12. P1125-2 segue bloqueado: escopo sem agente não confirmado, checkout não publicado.
