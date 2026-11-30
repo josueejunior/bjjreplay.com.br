@@ -100,3 +100,10 @@
 - Pendente: P1028-1, P1114-1, P1116-1 com o dono (chamado 20261127-081758-94ffb1). Ata 30/11: dono silencioso não destrava por ordem do gerente; NÃO cobrar o Lucas nem o gerente fora do job. Sem decisão nova.
 - Prometido com hora: 02/12 09:00 job 20261202-0900 pausa os 3 pedidos com nota se o dono calar. Ao Lucas nada prometido. (p_bjj.md da daily cita cobrança ao gerente: descartada pela ata.)
 - Próximo passo: só agir se Lucas escrever (zap --seco, sem prefixo "Claude:", lease; confirmar no zap log antes de dizer que saiu) ou na execução do job de 02/12. P1125-2 segue bloqueado: escopo sem agente não confirmado, checkout não publicado.
+
+## Cochilo 30/11 ~17h (VSL do Lucas)
+- P1130-1 (VSL / Máquina de VSL, link lp.maquinadevsl.com.br/quiz-b): aguardando. A sessão at:lucas-portela respondeu 16:53 e 17:00 (voz clonada grava uma vez, telas por script, rosto NÃO; 1º VSL = acervo). Falta o áudio de ~2 min do Lucas com autorização da voz; ele ainda não respondeu se quer quiz antes do vídeo.
+- Rosto/avatar exige ferramenta paga: custo é decisão do Josué. Nada prometido com hora ao Lucas.
+- 17:01-17:08: conversa PESSOAL Josué↔Lucas pelo celular (curso de IA do Lucas Sena, cota Claude). Não é pedido; não registrar nem responder. Se continuar, `asteron assumir lucas-portela`.
+- Entrega dos 2 recados internos à at:lucas-portela: NÃO confirmada (acordar-agente falhou/timeout 143). Não repetir contato com o Lucas.
+- Próximo passo: só agir se chegar o áudio (gerar narração do acervo) ou nova mensagem; zap --seco, lease, confirmar no zap log.
