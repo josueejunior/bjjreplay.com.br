@@ -1,4 +1,10 @@
-# lucas-portela (BJJ Replay) — onde parei (02/12/2026 15:4x, COCHILO)
+# lucas-portela (BJJ Replay) — onde parei (02/12/2026 16:1x, COCHILO)
+> FEITO HOJE: 15:37 link da prévia das academias enviado (P1201-1 aguardando opinião). 15:41 molde do vídeo ref. devolvido + pergunta vídeos/semana. 15:42 Lucas: "Vamos montar uns 3 e rodar" → P1202-2. 15:54 ENVIADO: "beleza, os 3 videos do acervo no molde da referencia, te mando pra aprovar antes de rodar".
+> EM ANDAMENTO P1202-2 (fazendo): subagente Opus montando 3 vídeos (piper pt_BR-faber, legenda palavra a palavra, visual da página do acervo, ganchos: tempo / IA inventando súmula / lei atualizada) em ~/atendimento/atendimento-lucas-portela/material/videos-acervo-2026-12-02/. Às 16:13 havia video-1.mp4 e video-2.mp4; faltam video-3, roteiros.md, quadros. Se a sessão reabrir sem o resultado: conferir a pasta; incompleto → terminar o video-3 no mesmo padrão.
+> PRÓXIMO: conferir os 3 (ffprobe, frames, transcrever vs roteiro, sem número/preço não verificado) → `lider revisar lucas-portela --prints <quadros> --nota ...` → zap imagem/vídeo ao Lucas p/ aprovar → só depois "rodar" (ads = Josué conduz).
+> LUCAS ESPERA: os 3 vídeos para aprovar (sem hora prometida); opinião dele sobre a página das academias. DELE: resposta vídeos/semana, áudio/rosto VSL (P1130-1).
+> CURSO: Lucas mandou login+senha do aprendavfx às 15:35. Gerente: NÃO entrar (credencial de terceiro); se quiser, ele mostra/manda o material.
+> PROMESSAS COM HORA: nenhuma.
 > FEITO: lote 15:03 (prospecção do Josué) fechado sem resposta; P1201-2 R2 no ar; P1202-1 referência respondida 14:29.
 > 15:37 ENVIADO (Josué mandou): link da prévia P1201-1 → pedido aguardando opinião do Lucas. 15:34-35 Lucas mandou acesso do curso (aprendavfx, login+senha no chat): NÃO usei, credencial é decisão do Josué; NÃO respondi sobre o curso.
 > 15:41 ENVIADO P1202-1: molde do vídeo ref. (33,8s vertical, ~5 cortes, narração, legenda palavra a palavra, CTA saiba mais) + pergunta vídeos/semana. Gerente: NÃO entrar no curso (credencial de terceiro).
