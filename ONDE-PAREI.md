@@ -1,5 +1,6 @@
 # lucas-portela (BJJ Replay) — onde parei (02/12/2026 15:4x, COCHILO)
 > FEITO: lote 15:03 (prospecção do Josué) fechado sem resposta; P1201-2 R2 no ar; P1202-1 referência respondida 14:29.
+> 15:37 ENVIADO (Josué mandou): link da prévia P1201-1 → pedido aguardando opinião do Lucas. 15:34-35 Lucas mandou acesso do curso (aprendavfx, login+senha no chat): NÃO usei, credencial é decisão do Josué; NÃO respondi sobre o curso.
 > PENDENTE / LUCAS ESPERA: P1201-1 página das academias (no ar em academia-bjjreplay.vercel.app, líder APROVADO, link ainda NÃO enviado: Josué assumiu até 18:04). DELE: curso (P1202-1), áudio/autorização/rosto do VSL (P1130-1).
 > PROMESSAS COM HORA: nenhuma.
 > PRÓXIMO: ao acordar `zap log` + arquivo do dia + `asteron assumiu lucas-portela`; depois das 18:04 (ou se o Josué mandar) enviar a página nova com prints; curso chegou → roteiro ~30s no molde da referência.
