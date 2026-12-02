@@ -1,4 +1,11 @@
-# lucas-portela (BJJ Replay) — onde parei (02/12/2026 ~13h, renovação de contexto)
+# lucas-portela (BJJ Replay) — onde parei (02/12/2026 14:25)
+> 14:25: Lucas 13:52 mandou https://www.instagram.com/p/Df7e-9zgMNx/ + "vou te passar o curso / para a gente fazer os videos iguais a esse" (provável curso de vídeo IA do Lucas Sena, conversa de 30/11 com o Josué; ligado ao VSL P1130-1). Por ordem do gerente 14:2x (o Josué não respondeu, a marcação venceu às 14:09): resposta curta (recebi, manda o curso, igual no formato/duração ou no estilo da edição?), SEM preço nem prazo. Ver no zap log se saiu.
+> 11:18 Lucas sobre a página das academias (P1201-1): achou estranha; quer a cara da franquias.allugator.com, FUNDO BRANCO, formulário UMA PERGUNTA POR VEZ, mais interações. Josué 11:22: "já coloquei os agentes para refazer hoje cedo, ainda estou trabalhando nele" → refazer P1201-1 nessa direção (prévia → líder → zap imagem antes de publicar).
+> Construtora: recusou (Lucas cobrou R$3.400 = 1.700+1.700, R$195/mês). Demo da Vercel REMOVIDA (os 2 links dão 410; demo-construtora.vercel.app é de outra conta, não mexer). Ads (conta, créditos, criativo, parceria com conhecidos nas cidades) = Josué conduz direto.
+> PENDENTE / O LUCAS ESPERA: página das academias refeita (sem hora prometida ao Lucas, mas o Josué disse "trabalhando nele" hoje); vídeos no estilo do Instagram depois que ele mandar o curso. P1201-2 (R2) já está no ar, nada a fazer. P1028-1/P1114-1 pausados com o Josué.
+> PROMESSAS COM HORA: nenhuma.
+> PRÓXIMO: ao acordar, `zap log lucas-portela` + arquivo do dia; chegou o curso → olhar o vídeo (gem-dev site) e combinar formato; P1201-1 refazer (fundo branco, formulário passo a passo, ref. allugator).
+> HISTÓRICO ANTERIOR:
 
 ## ESTADO: P1201-1 página das academias PRONTA E NO AR (pedido no estado `previa`)
 - URL: https://academia-bjjreplay.vercel.app (noindex). Código: ~/dev/clientes/lucas-portela/academia-bjjreplay/index.html (estático, git, pushado).
