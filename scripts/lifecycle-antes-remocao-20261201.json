@@ -1,0 +1,17 @@
+{
+    "Rules": [
+        {
+            "Expiration": {
+                "Days": 90
+            },
+            "ID": "expira-90-dias",
+            "Filter": {
+                "Prefix": "interno-2026-09/"
+            },
+            "Status": "Enabled",
+            "AbortIncompleteMultipartUpload": {
+                "DaysAfterInitiation": 7
+            }
+        }
+    ]
+}

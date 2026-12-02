@@ -19,3 +19,9 @@ Medido 01/12/2026 ~21h (listagem ao vivo). Nada foi apagado.
 ## Como apagar (só após ok do Josué)
 - A: regra expira-90-dias já cobre; só 1 arquivo vence em ~03/12, a maioria (120+) em ~20-21/12, o último ~16/02.
 - B: apagar agora por prefixo (classe C), backup do banco antes; depois marcar/retirar os video_assets e avisar quem comprou.
+
+## ATUALIZAÇÃO 01/12 ~21h30 (gerente)
+- Regra de 90 dias REMOVIDA do bucket (era a única; JSON antigo em scripts/lifecycle-antes-remocao-20261201.json). Nada expira mais, nem pela regra, até o Josué escolher.
+- Critério de "venda": o dono do vídeo tem pedido PAGAMENTO_CONFIRMADO do mesmo evento (lite conta junto com o full).
+- **Saída C (apagar só o sem venda):** 7 arquivos, 0,86 GB — 6 de 4 vídeos sem pedido pago (0,74 GB, full+lite) + 1 arquivo sem linha no banco (0,12 GB, `_teste-integracao`). Chaves: relatorios/r2-saida-C-sem-venda-2026-12-01.tsv
+- Ficariam: 143 arquivos, 42,21 GB (138 vídeos de quem pagou, full+lite). Ou seja, C quase não libera espaço.
