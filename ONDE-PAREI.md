@@ -1,6 +1,8 @@
 # lucas-portela (BJJ Replay) — onde parei (02/12/2026 ~11h50, renovação de contexto)
 
-## ATUALIZAÇÃO 12h05: Neon estourou timeout 2x (600 s/chamada); EU refiz o visual em academia-bjjreplay/index.html e commitei (rodada 3). Form 1 pergunta/tela testado em chromium (11 passos, lgpd bloqueia, link WhatsApp ok). Prints: revisao/nossa-r3-pc.png e nossa-r3-cel.png (usar --force-prefers-reduced-motion). FALTA: rodada de revisão Astra+Neon (só leitura) vs allugator-original.html, ajustes, entregar/revisar, redeploy Vercel, msg ao Lucas.
+## ATUALIZAÇÃO 12h50: P1201-1 PRONTA E NO AR (https://academia-bjjreplay.vercel.app, noindex). Commits ate 9f7e553+ (academia-bjjreplay). Astra 90 NO_NIVEL, Neon 84 (ABAIXO, só material do Lucas faltaria), líder técnico APROVADO 12:41 (LIDER_PROJETO=<pasta academia> para registrar a pasta certa na Guarda). .vercelignore criado: revisao/ e previa/ estavam públicos, agora 404.
+- NÃO mandei ao Lucas: Josué assumiu a conversa até 14:09 (asteron assumiu). Entrega = Josué decide/ envia; prints em academia-bjjreplay/revisao/e-*.png. Pendências a perguntar ao Lucas (não inventar): e-mail obrigatório no form? filtro R$ 45 mil como pergunta 1 (briefing 01/12)? vídeo/print real do app, foto do kit, CNPJ, FAQ comercial, % academia 40%→25%.
+- Lição Guarda: a esteira grava o APROVADO na pasta do projeto registrado do cliente (~/bjjreplay.com.br); para publicar de outra pasta use LIDER_PROJETO=<pasta>.
 
 ## EM ANDAMENTO: P1201-1 página das academias com a CARA da Allugator (pedido NOVO do Lucas 11:18)
 - Lucas 11:18: "achei muito estranho, queria muito mais com a cara daquele exemplo (franquias.allugator.com), o formulário deve abrir
