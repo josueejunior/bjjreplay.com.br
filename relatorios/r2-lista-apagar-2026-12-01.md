@@ -23,5 +23,5 @@ Medido 01/12/2026 ~21h (listagem ao vivo). Nada foi apagado.
 ## ATUALIZAÇÃO 01/12 ~21h30 (gerente)
 - Regra de 90 dias REMOVIDA do bucket (era a única; JSON antigo em scripts/lifecycle-antes-remocao-20261201.json). Nada expira mais, nem pela regra, até o Josué escolher.
 - Critério de "venda": o dono do vídeo tem pedido PAGAMENTO_CONFIRMADO do mesmo evento (lite conta junto com o full).
-- **Saída C (apagar só o sem venda):** 7 arquivos, 0,86 GB — 6 de 4 vídeos sem pedido pago (0,74 GB, full+lite) + 1 arquivo sem linha no banco (0,12 GB, `_teste-integracao`). Chaves: relatorios/r2-saida-C-sem-venda-2026-12-01.tsv
+- **Saída C (apagar só o sem venda):** 7 arquivos, 0,86 GB — 6 de 4 vídeos sem pedido pago (0,74 GB, full+lite) + 1 arquivo sem linha no banco (0,12 GB, `aula-20261116-1500-r9-brito.mp4` — parece aula de 16/11, CONFERIR antes). Chaves: relatorios/r2-saida-C-sem-venda-2026-12-01.tsv
 - Ficariam: 143 arquivos, 42,21 GB (138 vídeos de quem pagou, full+lite). Ou seja, C quase não libera espaço.
