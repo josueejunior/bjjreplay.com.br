@@ -1,4 +1,8 @@
-# lucas-portela (BJJ Replay) — onde parei (02/12/2026 15:1x)
+# lucas-portela (BJJ Replay) — onde parei (02/12/2026 15:4x, COCHILO)
+> FEITO: lote 15:03 (prospecção do Josué) fechado sem resposta; P1201-2 R2 no ar; P1202-1 referência respondida 14:29.
+> PENDENTE / LUCAS ESPERA: P1201-1 página das academias (no ar em academia-bjjreplay.vercel.app, líder APROVADO, link ainda NÃO enviado: Josué assumiu até 18:04). DELE: curso (P1202-1), áudio/autorização/rosto do VSL (P1130-1).
+> PROMESSAS COM HORA: nenhuma.
+> PRÓXIMO: ao acordar `zap log` + arquivo do dia + `asteron assumiu lucas-portela`; depois das 18:04 (ou se o Josué mandar) enviar a página nova com prints; curso chegou → roteiro ~30s no molde da referência.
 > 15:1x lote das 15:03 (Lucas: "ta saindo tua prospecção?" + "melhor o valor, indicação vira desconto no próximo serviço") é conversa do JOSUÉ sobre a prospecção dele (robô em troca de indicação, msgs 14:57). Josué assumiu até 18:04 e respondeu 15:03. NÃO respondi; lote fechado à mão. Nada técnico novo.
 > FEITO HOJE: P1201-2 vídeos de setembro apagados do R2 (reconferido 14:2x: só sobrou aula-20261116-1500-r9-brito.mp4). Demo da construtora removida da Vercel a pedido do Lucas (construtora recusou). P1202-1: referência dos vídeos analisada e respondida (último envio 14:29:49; nada do Lucas depois).
 > PENDENTE / O LUCAS ESPERA: P1201-1 página das academias refeita no estilo franquias.allugator.com (fundo branco, formulário uma pergunta por vez, mais interação); o Josué disse 11:22 "estou trabalhando nele", sem hora prometida. DELE esperamos: o curso (P1202-1) e áudio/autorização/rosto do VSL (P1130-1). Ads/créditos/criativo = Josué conduz direto. P1028-1/P1114-1 pausados com o Josué.
