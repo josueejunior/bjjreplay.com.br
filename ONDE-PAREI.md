@@ -1,5 +1,6 @@
 # lucas-portela (BJJ Replay) — onde parei (02/12/2026 ~11h20, renovação de contexto)
  Conferido 11:15: os 2 links da demo dão 410; demo-construtora.vercel.app abre um app Next de OUTRA conta (não é nosso, não mexer). Trava do zap solta (lock list vazio p/ lucas-portela). RESUMO.md 00e escrito.
+> 11:15 (outra sessão, d2dc699): Lucas 10:54 construtora RECUSOU (R$ 3.400 + R$ 195/mês); demo-construtora removida da Vercel a pedido dele (código intacto). Josué respondendo DIRETO desde 10:55 (ads FB/IG): ao acordar `asteron assumiu lucas-portela`; assumido = NÃO responder.
 ## EM ANDAMENTO: P1201-1 página das academias no nível da Allugator (ordem do Josué 02/12)
 - Josué: "o site novo bjj passa bastante ali com os revisores outros modelos como astra e néon até eles falar tá nível que lucas pediu".
   Site novo = página de captação p/ donos de academia: código ~/dev/clientes/lucas-portela/academia-bjjreplay (index.html estático),
