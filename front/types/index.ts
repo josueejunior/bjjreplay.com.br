@@ -186,3 +186,30 @@ export interface ResumoAjuda {
   lutasAjudadas: number;
   diasConferidos: number;
 }
+
+/* Aba Acessos do admin (02/12/2026) */
+export interface MetricasDia {
+  dia: string;
+  visitantes: number;
+  visualizacoes: number;
+  logins: number;
+  pessoasLogadas: number;
+  loginsFalhos: number;
+  novasContas: number;
+}
+
+export interface MetricasResumo {
+  desde: string;
+  ate: string;
+  dias: MetricasDia[];
+  totais: {
+    visitantes: number;
+    visualizacoes: number;
+    logins: number;
+    pessoasLogadas: number;
+    novasContas: number;
+    contas: number;
+  };
+  ultimosLogins: { nome: string; email: string; quando: string }[];
+  inicioDosDados: string | null;
+}

@@ -13,6 +13,7 @@ import type {
   FotoBiblioteca,
   GamificationStats,
   LutaBiblioteca,
+  MetricasResumo,
   Plan,
   SportLevel,
   FaixaBelt,
@@ -80,6 +81,16 @@ export async function getProfessorAluno(alunoId: string): Promise<UserProfile> {
 export async function getAdminImages(): Promise<AdminImage[]> {
   const { data } = await api.get<AdminImage[]>('/api/admin/images');
   return data;
+}
+
+export async function getMetricasAdmin(dias = 30): Promise<MetricasResumo> {
+  const { data } = await api.get<MetricasResumo>('/api/admin/metricas', { params: { dias } });
+  return data;
+}
+
+/** Conta a visita da página; falha em silêncio (contar nunca atrapalha o site). */
+export function registrarVisita(pagina: string): void {
+  api.post('/api/metricas/visita', { pagina }).catch(() => undefined);
 }
 
 export async function categorizeImage(
