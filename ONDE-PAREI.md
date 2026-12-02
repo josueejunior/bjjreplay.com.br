@@ -1,6 +1,17 @@
 # lucas-portela (BJJ Replay) — onde parei (02/12/2026 ~11h20, renovação de contexto)
  Conferido 11:15: os 2 links da demo dão 410; demo-construtora.vercel.app abre um app Next de OUTRA conta (não é nosso, não mexer). Trava do zap solta (lock list vazio p/ lucas-portela). RESUMO.md 00e escrito.
 > 11:15 (outra sessão, d2dc699): Lucas 10:54 construtora RECUSOU (R$ 3.400 + R$ 195/mês); demo-construtora removida da Vercel a pedido dele (código intacto). Josué respondendo DIRETO desde 10:55 (ads FB/IG): ao acordar `asteron assumiu lucas-portela`; assumido = NÃO responder.
+## 11:30 MUDOU O PEDIDO (Lucas 11:18): "achei muito estranho, queria muito mais com a cara daquele exemplo; formulário deve abrir
+  pergunta a pergunta; mais interações; FUNDO BRANCO". Josué respondeu 11:22 ("já coloquei os agentes para refazer"), Lucas "Beleza" 11:24
+  → NÃO mandar confirmação (a minha ensaiada foi descartada). Trava fica com atendimento:lucas-portela (renova sozinha).
+- Original salvo: academia-bjjreplay/revisao/allugator-original.html (1 MB, curl). Levantamento (Sol): fundo #FAFAFA/#FFF/areia #F2F4F1,
+  escuro #073B2A só em diferenciais/FAQ; Plus Jakarta Sans 400/500/700; raio 16 (botão 10); container 1240; form passo a passo no JS deles
+  (.tf-step, barra de progresso, avança sozinho 320 ms se rádio, fade ±16px 450 ms, voltar/continuar, Enter); reveal 20px/700ms cascata 90ms;
+  contadores 1,1 s; carrossel "como funciona" com abas de progresso; diferenciais em painéis expansíveis; FAQ details animado; header fixo
+  ganha fundo após 24px.
+- Rodada 2 (antes do pedido): Astra 72 ABAIXO, Neon 58 ABAIXO; Neon aplicando correções de conteúdo (sem commit) → depois REFAZER visual
+  nesse padrão e mandar Astra+Neon compararem seção a seção com allugator-original.html (Josué: "ir comparando se bate").
+
 ## EM ANDAMENTO: P1201-1 página das academias no nível da Allugator (ordem do Josué 02/12)
 - Josué: "o site novo bjj passa bastante ali com os revisores outros modelos como astra e néon até eles falar tá nível que lucas pediu".
   Site novo = página de captação p/ donos de academia: código ~/dev/clientes/lucas-portela/academia-bjjreplay (index.html estático),
