@@ -1,5 +1,7 @@
 # lucas-portela (BJJ Replay) — onde parei (02/12/2026 ~11h50, renovação de contexto)
 
+## ATUALIZAÇÃO 12h05: Neon estourou timeout 2x (600 s/chamada); EU refiz o visual em academia-bjjreplay/index.html e commitei (rodada 3). Form 1 pergunta/tela testado em chromium (11 passos, lgpd bloqueia, link WhatsApp ok). Prints: revisao/nossa-r3-pc.png e nossa-r3-cel.png (usar --force-prefers-reduced-motion). FALTA: rodada de revisão Astra+Neon (só leitura) vs allugator-original.html, ajustes, entregar/revisar, redeploy Vercel, msg ao Lucas.
+
 ## EM ANDAMENTO: P1201-1 página das academias com a CARA da Allugator (pedido NOVO do Lucas 11:18)
 - Lucas 11:18: "achei muito estranho, queria muito mais com a cara daquele exemplo (franquias.allugator.com), o formulário deve abrir
   pergunta a pergunta, não de uma vez. Mais redondo com interações. Fundo branco também." Josué respondeu 11:22 ("já coloquei os agentes
