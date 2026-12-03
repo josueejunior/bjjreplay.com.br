@@ -53,13 +53,15 @@ export function assinarUrlR2(
     metodo = 'GET',
     ttl = config.mediaTtlSegundos,
     baixarComo,
-  }: { metodo?: string; ttl?: number; baixarComo?: string } = {},
+    query: extra,
+  }: { metodo?: string; ttl?: number; baixarComo?: string; query?: Record<string, string> } = {},
 ): string | null {
-  if (!r2Configurado() || !objectKey) return null;
+  /* Sem objeto só para listar o bucket (`query` com `list-type`). */
+  if (!r2Configurado() || (!objectKey && !extra)) return null;
 
   const endpoint = new URL(config.r2Endpoint);
   const host = endpoint.host;
-  const caminho = `/${encodarCaminho(`${config.r2Bucket}/${objectKey}`)}`;
+  const caminho = `/${encodarCaminho(objectKey ? `${config.r2Bucket}/${objectKey}` : config.r2Bucket)}`;
   const { dataHora, data } = carimbos(new Date());
   const escopo = `${data}/${REGIAO}/${SERVICO}/aws4_request`;
 
@@ -69,6 +71,7 @@ export function assinarUrlR2(
     ['X-Amz-Date', dataHora],
     ['X-Amz-Expires', String(Math.min(Math.max(1, Math.floor(ttl)), TTL_MAXIMO))],
     ['X-Amz-SignedHeaders', 'host'],
+    ...Object.entries(extra ?? {}),
   ]);
   /*
    * Sem isto o R2 devolve o mp4 sem Content-Disposition e o Safari do iPhone
@@ -104,4 +107,42 @@ export function assinarUrlR2(
   const assinatura = createHmac('sha256', chaveAssinatura).update(paraAssinar, 'utf8').digest('hex');
 
   return `${endpoint.origin}${caminho}?${queryCanonica}&X-Amz-Signature=${assinatura}`;
+}
+
+export interface ObjetoR2 {
+  objectKey: string;
+  tamanhoBytes: number;
+  modificadoEm: string;
+}
+
+const desescapar = (v: string) =>
+  v.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+
+/** Lista os objetos sob `prefixo` (ListObjectsV2, todas as páginas). `null` = R2 não configurado. */
+export async function listarR2(prefixo: string): Promise<ObjetoR2[] | null> {
+  if (!r2Configurado()) return null;
+  const objetos: ObjetoR2[] = [];
+  let continuacao: string | undefined;
+  /* Teto de 100 páginas (100 mil objetos): o cofre tem ~1,7 mil; mais que isso é erro, não lista. */
+  for (let pagina = 0; pagina < 100; pagina++) {
+    const query: Record<string, string> = { 'list-type': '2', prefix: prefixo };
+    if (continuacao) query['continuation-token'] = continuacao;
+    const url = assinarUrlR2('', { query, ttl: 60 })!;
+    const resp = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+    const xml = await resp.text();
+    if (!resp.ok) throw new Error(`R2 list ${resp.status}: ${xml.slice(0, 200)}`);
+    for (const [, bloco] of xml.matchAll(/<Contents>([\s\S]*?)<\/Contents>/g)) {
+      const campo = (nome: string) => new RegExp(`<${nome}>([\\s\\S]*?)</${nome}>`).exec(bloco!)?.[1] ?? '';
+      objetos.push({
+        objectKey: desescapar(campo('Key')),
+        tamanhoBytes: Number(campo('Size')),
+        modificadoEm: campo('LastModified'),
+      });
+    }
+    continuacao = /<IsTruncated>true<\/IsTruncated>/.test(xml)
+      ? desescapar(/<NextContinuationToken>([\s\S]*?)<\/NextContinuationToken>/.exec(xml)?.[1] ?? '') || undefined
+      : undefined;
+    if (!continuacao) return objetos;
+  }
+  throw new Error('R2 list: mais de 100 páginas');
 }
