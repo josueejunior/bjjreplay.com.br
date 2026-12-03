@@ -5,6 +5,7 @@ import { BeltThemeProvider } from '@/components/providers/BeltThemeProvider';
 import { MswProvider } from '@/components/providers/MswProvider';
 import { AuthProvider } from '@/lib/hooks/useAuth';
 import { ToastProvider } from '@/components/ui/Toast';
+import { RastreioVisita } from '@/components/providers/RastreioVisita';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const barlow = Barlow_Condensed({ subsets: ['latin'], weight: ['700', '800'], variable: '--font-display' });
@@ -32,7 +33,10 @@ export default function RootLayout({
         <MswProvider>
           <AuthProvider>
             <BeltThemeProvider>
-              <ToastProvider>{children}</ToastProvider>
+              <ToastProvider>
+                <RastreioVisita />
+                {children}
+              </ToastProvider>
             </BeltThemeProvider>
           </AuthProvider>
         </MswProvider>

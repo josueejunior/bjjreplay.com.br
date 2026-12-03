@@ -12,6 +12,7 @@ import {
 } from '../services/user.service.js';
 import { supabaseEnabled } from '../services/supabase-store.service.js';
 import type { JwtPayload } from '../plugins/auth.js';
+import { registrarEvento } from '../lib/metricas.db.js';
 
 const credentialsSchema = z.object({
   email: z.string().email('E-mail inválido'),
@@ -59,15 +60,18 @@ export async function authRoutes(app: FastifyInstance) {
     if (supabaseEnabled()) {
       const { accessToken, userId, error } = await supabaseAuthSignIn(body.email, body.password);
       if (error || !accessToken || !userId) {
+        registrarEvento(request, 'login_falhou');
         return reply.code(401).send({ detail: error ?? 'E-mail ou senha incorretos' });
       }
 
       const user = await ensureUserProfile(userId, body.email);
+      registrarEvento(request, 'login', { userId: user.id });
       return { user: toPublicUser(user), accessToken };
     }
 
     const user = await findByEmail(body.email);
     if (!user || !verifyPassword(body.password, user.passwordHash, user.passwordSalt)) {
+      registrarEvento(request, 'login_falhou');
       return reply.code(401).send({ detail: 'E-mail ou senha incorretos' });
     }
 
@@ -76,6 +80,7 @@ export async function authRoutes(app: FastifyInstance) {
       { expiresIn: '7d' },
     );
 
+    registrarEvento(request, 'login', { userId: user.id });
     return { user: toPublicUser(user), accessToken };
   });
 

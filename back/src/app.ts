@@ -16,6 +16,7 @@ import { ajudaRoutes } from './routes/ajuda.routes.js';
 import { chamadosRoutes } from './routes/chamados.routes.js';
 import { matrixRoutes } from './routes/matrix.routes.js';
 import { serviceRoutes } from './routes/service.routes.js';
+import { metricasRoutes } from './routes/metricas.routes.js';
 
 export function buildApp() {
   const app = Fastify({
@@ -68,6 +69,7 @@ export function buildApp() {
   app.register(chamadosRoutes);
   app.register(ajudaRoutes);
   app.register(serviceRoutes);
+  app.register(metricasRoutes);
 
   return app;
 }
