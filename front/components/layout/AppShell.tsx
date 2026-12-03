@@ -49,7 +49,7 @@ export function AppShell({ children, sidebar }: { children: ReactNode; sidebar?:
     const nav = navRef.current;
     const ativo = nav?.querySelector<HTMLElement>('[aria-current="page"]');
     if (nav && ativo) nav.scrollLeft = ativo.offsetLeft - nav.clientWidth / 2 + ativo.clientWidth / 2;
-  }, [pathname]);
+  }, [pathname, visibleNavItems.length]);
 
   const handleSignOut = async () => {
     await signOut();
