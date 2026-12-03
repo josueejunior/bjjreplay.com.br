@@ -1,4 +1,9 @@
-# lucas-portela (BJJ Replay) — onde parei (02/12/2026 23:1x, COCHILO)
+# lucas-portela (BJJ Replay) — onde parei (03/12/2026 ~09:2x, COCHILO)
+> P1114-1 (R2 expira-90-dias x lucas-cofre/): CONFERIDO 03/12. Lifecycle do bucket bjj-campeonato está VAZIO (get-bucket-lifecycle sem regras); a regra antiga só valia p/ interno-2026-09/ (backup em scripts/lifecycle-antes-remocao-20261201.json). lucas-cofre/ tem 1730 arquivos (~35,8 GB), nada expira. Não precisou recobrar o gerente. Estado do chamado 20261201-195632-0f0146 não achado no inbox. P1114-1 segue pausado com o Josué (chave só-escrita lucas-cofre).
+> d2e27f (liberar): era bloqueio da sessão PS Transporte, já LIBERADO pelo Josué 09:03; nada a fazer aqui, não pedi liberação.
+> PROMESSAS COM HORA: nenhuma. Jobs agendados: 03/12 09h conferir regra R2 (feito à mão), 04/12 09h lifecycle vazio. Nada enviado a ninguém.
+> PRÓXIMO: Lucas testando a aba Acessos (bola com ele); P1202-2 Acervo prazo 03/12 16:05 (p:2d-ciencia). Resto como abaixo.
+> ANTES (02/12 23:1x):
 > P1202-3 aba Acessos NO AR (https://bjjreplay.com.br/admin/acessos). 22:43 Lucas "Ta online já?" → 22:45 respondi que sim (login de adm, ícone de gráfico no menu ou link direto; se não aparecer, atualizar a página). Antes conferi: site 200, /admin/acessos 307→login, API 401, pm2 back/front online. 22:47 Lucas "Ja eu testo e lhe aviso" → 23:09 "fechou, fico no aguardo" (o vigia cobrava a cada 10 min). Os 3 envios pós-22h foram com ZAP_FORA_DE_HORA, porque ele estava ativo.
 > Livro: P1202-3 no-ar, falta_do_cliente = Lucas testar a aba e dar retorno.
 > LUCAS ESPERA: nada de nós agora, a bola está com ele. PROMESSAS COM HORA: nenhuma.
