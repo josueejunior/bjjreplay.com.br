@@ -1,3 +1,6 @@
+# lucas-portela (BJJ Replay) — onde parei (03/12/2026 11:3x)
+> Lote 11:02 "ok" do Lucas = recebeu os scripts do baixar-cofre; sem resposta necessária, lote fechado à mão. Bola com ele (testar download no Windows/Mac; áudio da voz p/ P1202-2). PROMESSAS COM HORA: nenhuma.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (03/12/2026 11:2x, COCHILO)
 > FEITO HOJE: P1203-1 rota de baixar do cofre NO AR (10:5x) + scripts baixar-cofre.ps1/.sh enviados 11:01 (recibos 201). P1202-2: 10:51 respondido sobre a voz (áudio ~2 min p/ clonar ou narração gravada). RESUMO.md do projeto e do atendimento atualizados. Lucas 11:02 "ok".
 > PENDENTE / LUCAS ESPERA: nada de nós agora. DELE: testar o download no Windows/Mac (P1203-1) e mandar o áudio/narração (P1202-2 aguardando; p:2d-ciencia avisada, não rodar antes).
