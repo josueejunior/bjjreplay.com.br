@@ -2,7 +2,7 @@
  * Superfície máquina-a-máquina do site principal — o Mac da academia (Sentinela).
  *
  * Lucas 07/11/2026: "Nada de campeonato. Tem que ser na principal." Mesmo contrato do campeonato
- * (`/api/service/ping|atletas|atletas/:id/foto|upload-url|entregas|chamados`; sem `vetores`: o Mac vetoriza a foto), para o Mac só trocar o endereço base. A entrega cai
+ * (`/api/service/ping|atletas|atletas/:id/foto|upload-url|entregas|chamados`, mais `cofre` e `download-url` do cofre pessoal; sem `vetores`: o Mac vetoriza a foto), para o Mac só trocar o endereço base. A entrega cai
  * em `biblioteca_lutas` com a janela da luta (`inicio_luta_s`/`fim_luta_s`, docs/BETA_CONTRATO_ENTREGAS.md).
  *
  * A lista de atletas sai sem e-mail, telefone, CPF e data de nascimento: o Mac não precisa disso.
@@ -12,7 +12,7 @@ import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { db } from '../lib/db.js';
 import { exigirJanela } from '../lib/janela-luta.js';
-import { assinarUrlR2 } from '../lib/r2.js';
+import { assinarUrlR2, listarR2 } from '../lib/r2.js';
 import { montarObjectKey, proximaVersao, versaoDoObjectKey } from '../lib/caminho-entrega.js';
 import { CHAMADO_STATUS, CHAMADO_TIPOS, toChamado, type ChamadoStatus, type ChamadoTipo } from '../lib/chamados.db.js';
 import type { LutaBibliotecaRow } from '../types.js';
@@ -26,6 +26,8 @@ interface AtletaRow {
   academy_name: string | null;
   tem_foto: number;
 }
+
+const COFRE = 'lucas-cofre/';
 
 export async function serviceRoutes(app: FastifyInstance) {
   app.get('/api/service/ping', { preHandler: [app.requireService] }, async (request) => ({
@@ -102,6 +104,40 @@ export async function serviceRoutes(app: FastifyInstance) {
     const url = assinarUrlR2(objectKey, { metodo: 'PUT', ttl: body.ttl ?? 3600 });
     if (!url) return reply.code(503).send({ detail: 'R2 não configurado' });
     return { url, objectKey, versao };
+  });
+
+  /**
+   * Cofre pessoal do Lucas (`lucas-cofre/`, 03/12): o Mac sobe pelo `upload-url` e o Windows baixa por aqui, sem chave
+   * do R2 em máquina nenhuma. Leitura só dentro do cofre: os vídeos dos atletas não saem por esta rota.
+   */
+  app.get<{ Querystring: { prefixo?: string } }>(
+    '/api/service/cofre',
+    { preHandler: [app.requireService] },
+    async (request, reply) => {
+      const sub = (request.query.prefixo ?? '').replace(/^\/+/, '');
+      if (sub.includes('..')) return reply.code(400).send({ detail: 'prefixo inválido' });
+      const objetos = await listarR2(`${COFRE}${sub}`);
+      if (!objetos) return reply.code(503).send({ detail: 'R2 não configurado' });
+      return {
+        arquivos: objetos.map((o) => ({ ...o, caminho: o.objectKey.slice(COFRE.length) })),
+      };
+    },
+  );
+
+  app.post('/api/service/download-url', { preHandler: [app.requireService] }, async (request, reply) => {
+    const body = z
+      .object({
+        objectKey: z.string().min(1).max(400),
+        ttl: z.number().int().min(1).max(86400).optional(),
+      })
+      .parse(request.body);
+    const objectKey = body.objectKey.startsWith(COFRE) ? body.objectKey : `${COFRE}${body.objectKey.replace(/^\/+/, '')}`;
+    if (objectKey.includes('..') || objectKey === COFRE) {
+      return reply.code(400).send({ detail: 'objectKey inválido' });
+    }
+    const url = assinarUrlR2(objectKey, { metodo: 'GET', ttl: body.ttl ?? 3600 });
+    if (!url) return reply.code(503).send({ detail: 'R2 não configurado' });
+    return { url, objectKey };
   });
 
   /**
