@@ -2,8 +2,8 @@
 // O nginx guarda ~14 dias e mistura bjjreplay com campeonato: separa pelo referer.
 // Uso (no servidor, dentro de back/):
 //   zcat -f /var/log/nginx/access.log* | node scripts/importar-acessos-nginx.mjs [--aplicar]
-// Sem --aplicar só mostra o que entraria. Só importa dias ANTES do primeiro evento do próprio
-// site, então rodar de novo não duplica.
+// Sem --aplicar só mostra o que entraria. Só importa linhas ANTERIORES ao primeiro evento do
+// próprio site (horário exato, não o dia), então não conta duas vezes a mesma visita.
 import Database from 'better-sqlite3';
 import { createHash } from 'node:crypto';
 import { createInterface } from 'node:readline';
@@ -20,7 +20,8 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_metricas_dia ON metricas_eventos(dia, tipo);
 `);
 
-const primeiroSite = db.prepare("SELECT MIN(dia) AS d FROM metricas_eventos WHERE origem = 'site'").get().d;
+const primeiroSite = db.prepare("SELECT MIN(created_at) AS t FROM metricas_eventos WHERE origem = 'site'").get().t;
+const corte = primeiroSite ? new Date(primeiroSite) : null;
 const jaImportado = db.prepare("SELECT COUNT(*) AS n FROM metricas_eventos WHERE origem = 'nginx'").get().n;
 if (jaImportado > 0) {
   console.log(`já há ${jaImportado} eventos importados do nginx; nada a fazer`);
@@ -50,7 +51,7 @@ for await (const linha of rl) {
   if (!DOMINIO.test(referer)) continue;
   const t = quando(data);
   const dia = diaLocal(t);
-  if (primeiroSite && dia >= primeiroSite) continue;
+  if (corte && t >= corte) continue;
   const ap = aparelho(ip, ua);
   if (metodo === 'POST' && caminho.startsWith('/api/auth/login')) {
     if (status === '200') logins.push({ tipo: 'login', dia, ap, t });
