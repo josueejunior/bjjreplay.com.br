@@ -78,7 +78,7 @@ export default function AcessosAdminPage() {
         {dados && (
           <>
             <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-              <Numero rotulo="Visitantes" valor={dados.totais.visitantes} detalhe={`${dados.totais.visualizacoes} páginas vistas`} />
+              <Numero rotulo="Visitantes" valor={dados.totais.visitantes} detalhe="aparelhos diferentes" />
               <Numero rotulo="Logins" valor={dados.totais.logins} detalhe="entradas com senha certa" />
               <Numero rotulo="Pessoas que entraram" valor={dados.totais.pessoasLogadas} detalhe="contas diferentes com login" />
               <Numero rotulo="Contas novas" valor={dados.totais.novasContas} detalhe={`${dados.totais.contas} no total`} />
@@ -113,7 +113,6 @@ export default function AcessosAdminPage() {
                     <tr>
                       <th className="p-3 sm:p-4">Dia</th>
                       <th className="p-3 text-right sm:p-4">Visitantes</th>
-                      <th className="hidden p-4 text-right sm:table-cell">Páginas</th>
                       <th className="p-3 text-right sm:p-4">Logins</th>
                       <th className="hidden p-4 text-right sm:table-cell">Senha errada</th>
                       <th className="p-3 text-right sm:p-4">Contas novas</th>
@@ -121,13 +120,12 @@ export default function AcessosAdminPage() {
                   </thead>
                   <tbody>
                     {recentes.length === 0 && (
-                      <tr className="border-t border-zinc-800"><td colSpan={6} className="p-4 text-zinc-300">Nenhum acesso neste período.</td></tr>
+                      <tr className="border-t border-zinc-800"><td colSpan={5} className="p-4 text-zinc-300">Nenhum acesso neste período.</td></tr>
                     )}
                     {recentes.map((d) => (
                       <tr key={d.dia} className="border-t border-zinc-800">
                         <td className="p-3 sm:p-4"><span className="text-zinc-100">{diaCurto(d.dia)}</span> <span className="text-sm text-zinc-400">{diaSemana(d.dia)}</span></td>
                         <td className="p-3 text-right tabular-nums sm:p-4">{d.visitantes}</td>
-                        <td className="hidden p-4 text-right tabular-nums sm:table-cell">{d.visualizacoes}</td>
                         <td className="p-3 text-right tabular-nums sm:p-4">{d.logins}</td>
                         <td className="hidden p-4 text-right tabular-nums sm:table-cell">{d.loginsFalhos}</td>
                         <td className="p-3 text-right tabular-nums sm:p-4">{d.novasContas}</td>

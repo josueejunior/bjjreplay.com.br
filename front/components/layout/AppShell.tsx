@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { BarChart3, Clapperboard, Flag, GraduationCap, HeartHandshake, Inbox, LayoutDashboard, LogOut, Menu, Search, ShieldCheck, X } from 'lucide-react';
@@ -43,6 +43,13 @@ export function AppShell({ children, sidebar }: { children: ReactNode; sidebar?:
   const homeHref = getHomePathForUser(user);
   // Admin vê 9 itens: com rótulo o header passa da tela e esconde perfil e Sair
   const navCompacta = visibleNavItems.length > 6;
+  const navRef = useRef<HTMLElement>(null);
+  // menu que rola no celular: traz o item ativo para a vista
+  useEffect(() => {
+    const nav = navRef.current;
+    const ativo = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (nav && ativo) nav.scrollLeft = ativo.offsetLeft - nav.clientWidth / 2 + ativo.clientWidth / 2;
+  }, [pathname]);
 
   const handleSignOut = async () => {
     await signOut();
@@ -81,7 +88,7 @@ export function AppShell({ children, sidebar }: { children: ReactNode; sidebar?:
             </Link>
 
             {/* Nav com indicador animado */}
-            <nav className="ml-1 flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-full border border-zinc-800/80 bg-surface/60 p-1 [scrollbar-width:none] sm:ml-2 sm:gap-1">
+            <nav ref={navRef} className="relative ml-1 flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-full border border-zinc-800/80 bg-surface/60 p-1 [scrollbar-width:none] sm:ml-2 sm:gap-1">
               {visibleNavItems.map((item) => {
                 // /admin/chamados acende só Chamados, não Admin junto
                 const active = item.href === activeHref;
@@ -90,6 +97,7 @@ export function AppShell({ children, sidebar }: { children: ReactNode; sidebar?:
                     key={item.href}
                     href={item.href}
                     title={item.label}
+                    aria-current={active ? 'page' : undefined}
                     className={cn(
                       'relative flex shrink-0 items-center gap-2 rounded-full px-2 py-1.5 text-sm sm:px-3.5 transition-colors duration-300',
                       active ? 'text-neon' : 'text-zinc-400 hover:text-zinc-100'
