@@ -1,3 +1,10 @@
+# lucas-portela (BJJ Replay) — onde parei (02/12/2026 23:1x, COCHILO)
+> P1202-3 aba Acessos NO AR (https://bjjreplay.com.br/admin/acessos). 22:43 Lucas "Ta online já?" → 22:45 respondi que sim (login de adm, ícone de gráfico no menu ou link direto; se não aparecer, atualizar a página). Antes conferi: site 200, /admin/acessos 307→login, API 401, pm2 back/front online. 22:47 Lucas "Ja eu testo e lhe aviso" → 23:09 "fechou, fico no aguardo" (o vigia cobrava a cada 10 min). Os 3 envios pós-22h foram com ZAP_FORA_DE_HORA, porque ele estava ativo.
+> Livro: P1202-3 no-ar, falta_do_cliente = Lucas testar a aba e dar retorno.
+> LUCAS ESPERA: nada de nós agora, a bola está com ele. PROMESSAS COM HORA: nenhuma.
+> PRÓXIMO: quando ele voltar, ler o arquivo do dia e o zap log. Número estranho → conferir no volt.db do bjjserver (metricas_eventos, origem site/nginx) antes de afirmar. Mudança de tela → camada de teste completa (teste subir bjj sem --ref, prints, líder, zap imagem, ok dele, backup, deploy à mão sem deploy-supabase-full.sh).
+> Outros pedidos sem mudança: P1202-2 3 vídeos do Acervo (p:2d-ciencia, prazo 03/12 16:05), P1201-1 página das academias aguardando opinião, P1130-1 VSL, P1127-x Sanny, P1202-4 cofre no-ar, P1028-1/P1114-1 pausados com o Josué.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (02/12/2026 21:5x)
 > P1202-3 NO AR 21:4x (Lucas "Pode sim" 21:37): https://bjjreplay.com.br/admin/acessos. Backup em /root/backups/bjjreplay-acessos-20261202-2138 (volt.db + back/dist + front/.next + arquivos-antes.tgz; desfaz: restaurar dist e .next e reiniciar o pm2, a tabela nova pode ficar). Deploy à mão (NÃO usar deploy-supabase-full.sh: ele força USE_SUPABASE=true; prod é false). Conferido: static 200, rota protegida, API 401, visita 204, resumo 30d = 128 visitantes, 51 logins, 39 contas. Log nginx importado (corte no horário do 1º evento do site). Ruído meu em produção: 1 visita /teste-deploy + 1 login_falhou (02/12 00:42Z), não apaguei (dado de produção). main = 9a996e6 (merge). Lucas avisado (3 msgs) e convidado a testar → esperar retorno dele.
 > ANTES: lucas-portela (BJJ Replay) — onde parei (02/12/2026 21:4x)
