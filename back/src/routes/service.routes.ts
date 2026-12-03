@@ -110,11 +110,12 @@ export async function serviceRoutes(app: FastifyInstance) {
    * Cofre pessoal do Lucas (`lucas-cofre/`, 03/12): o Mac sobe pelo `upload-url` e o Windows baixa por aqui, sem chave
    * do R2 em máquina nenhuma. Leitura só dentro do cofre: os vídeos dos atletas não saem por esta rota.
    */
-  app.get<{ Querystring: { prefixo?: string } }>(
+  app.get(
     '/api/service/cofre',
     { preHandler: [app.requireService] },
     async (request, reply) => {
-      const sub = (request.query.prefixo ?? '').replace(/^\/+/, '');
+      const { prefixo } = z.object({ prefixo: z.string().max(400).optional() }).parse(request.query);
+      const sub = (prefixo ?? '').replace(/^\/+/, '');
       if (sub.includes('..')) return reply.code(400).send({ detail: 'prefixo inválido' });
       const objetos = await listarR2(`${COFRE}${sub}`);
       if (!objetos) return reply.code(503).send({ detail: 'R2 não configurado' });

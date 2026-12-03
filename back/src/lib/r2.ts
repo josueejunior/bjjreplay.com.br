@@ -123,11 +123,12 @@ export async function listarR2(prefixo: string): Promise<ObjetoR2[] | null> {
   if (!r2Configurado()) return null;
   const objetos: ObjetoR2[] = [];
   let continuacao: string | undefined;
-  do {
+  /* Teto de 100 páginas (100 mil objetos): o cofre tem ~1,7 mil; mais que isso é erro, não lista. */
+  for (let pagina = 0; pagina < 100; pagina++) {
     const query: Record<string, string> = { 'list-type': '2', prefix: prefixo };
     if (continuacao) query['continuation-token'] = continuacao;
     const url = assinarUrlR2('', { query, ttl: 60 })!;
-    const resp = await fetch(url);
+    const resp = await fetch(url, { signal: AbortSignal.timeout(15_000) });
     const xml = await resp.text();
     if (!resp.ok) throw new Error(`R2 list ${resp.status}: ${xml.slice(0, 200)}`);
     for (const [, bloco] of xml.matchAll(/<Contents>([\s\S]*?)<\/Contents>/g)) {
@@ -141,6 +142,7 @@ export async function listarR2(prefixo: string): Promise<ObjetoR2[] | null> {
     continuacao = /<IsTruncated>true<\/IsTruncated>/.test(xml)
       ? desescapar(/<NextContinuationToken>([\s\S]*?)<\/NextContinuationToken>/.exec(xml)?.[1] ?? '') || undefined
       : undefined;
-  } while (continuacao);
-  return objetos;
+    if (!continuacao) return objetos;
+  }
+  throw new Error('R2 list: mais de 100 páginas');
 }
