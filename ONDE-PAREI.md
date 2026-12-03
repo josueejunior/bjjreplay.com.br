@@ -1,3 +1,9 @@
+# lucas-portela (BJJ Replay) — onde parei (03/12/2026 11:4x, COCHILO)
+> FEITO HOJE: P1203-1 rota de baixar do cofre NO AR (10:5x), scripts baixar-cofre.ps1/.sh enviados 11:01. P1202-2: 10:51 pedido o áudio ~2 min p/ clonar a voz (ou narração gravada). Lucas 11:02 "ok" (recebeu os scripts); lote fechado à mão, sem resposta.
+> PENDENTE / LUCAS ESPERA: nada de nós agora. DELE: testar o download no Windows/Mac (P1203-1) e mandar o áudio da voz (P1202-2 aguardando; marcação 16:05 do livro depende do áudio).
+> PROMESSAS COM HORA: nenhuma. Imagem: última 02/12 21:35; se até 04/12 21:35 nada, fiscal quer print do avanço.
+> PRÓXIMO: ao acordar, zap log + arquivo do dia. Erro no baixar → pedir só a mensagem (sem token); token novo = Josué (chamar-josue). Áudio chegou → repassar à p:2d-ciencia (acordar-agente.sh), refazer os 3 vídeos → prévia → líder → zap.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (03/12/2026 11:3x)
 > Lote 11:02 "ok" do Lucas = recebeu os scripts do baixar-cofre; sem resposta necessária, lote fechado à mão. Bola com ele (testar download no Windows/Mac; áudio da voz p/ P1202-2). PROMESSAS COM HORA: nenhuma.
 > ANTES:
