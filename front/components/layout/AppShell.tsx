@@ -41,6 +41,8 @@ export function AppShell({ children, sidebar }: { children: ReactNode; sidebar?:
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
   const homeHref = getHomePathForUser(user);
+  // Admin vê 9 itens: com rótulo o header passa da tela e esconde perfil e Sair
+  const navCompacta = visibleNavItems.length > 6;
 
   const handleSignOut = async () => {
     await signOut();
@@ -60,7 +62,7 @@ export function AppShell({ children, sidebar }: { children: ReactNode; sidebar?:
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-neon/25 to-transparent" />
 
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:h-20 sm:gap-4 sm:px-6">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             {sidebar && (
               <button
                 onClick={() => setMobileOpen(true)}
@@ -79,7 +81,7 @@ export function AppShell({ children, sidebar }: { children: ReactNode; sidebar?:
             </Link>
 
             {/* Nav com indicador animado */}
-            <nav className="ml-1 flex items-center gap-0.5 rounded-full sm:ml-2 sm:gap-1 border border-zinc-800/80 bg-surface/60 p-1">
+            <nav className="ml-1 flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-full border border-zinc-800/80 bg-surface/60 p-1 [scrollbar-width:none] sm:ml-2 sm:gap-1">
               {visibleNavItems.map((item) => {
                 // /admin/chamados acende só Chamados, não Admin junto
                 const active = item.href === activeHref;
@@ -87,8 +89,9 @@ export function AppShell({ children, sidebar }: { children: ReactNode; sidebar?:
                   <Link
                     key={item.href}
                     href={item.href}
+                    title={item.label}
                     className={cn(
-                      'relative flex items-center gap-2 rounded-full px-2 py-1.5 text-sm sm:px-3.5 transition-colors duration-300',
+                      'relative flex shrink-0 items-center gap-2 rounded-full px-2 py-1.5 text-sm sm:px-3.5 transition-colors duration-300',
                       active ? 'text-neon' : 'text-zinc-400 hover:text-zinc-100'
                     )}
                   >
@@ -100,14 +103,14 @@ export function AppShell({ children, sidebar }: { children: ReactNode; sidebar?:
                       />
                     )}
                     <item.icon className="relative h-4 w-4" />
-                    <span className="relative hidden sm:inline">{item.label}</span>
+                    <span className={cn('relative', navCompacta ? 'sr-only' : 'hidden sm:inline')}>{item.label}</span>
                   </Link>
                 );
               })}
             </nav>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             {/* Chip do usuário → perfil */}
             <Link
               href="/perfil"

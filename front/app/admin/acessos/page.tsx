@@ -39,7 +39,7 @@ export default function AcessosAdminPage() {
     return () => { ativo = false; };
   }, [user, dias]);
 
-  const maxVisitantes = Math.max(1, ...(dados?.dias.map((d) => d.visitantes) ?? [1]));
+  const maxBarra = Math.max(1, ...(dados?.dias.flatMap((d) => [d.visitantes, d.logins]) ?? [1]));
   // tabela só com dias que tiveram movimento; o gráfico mostra o período inteiro
   const recentes = dados ? [...dados.dias].reverse().filter((d) => d.visitantes || d.logins || d.loginsFalhos || d.novasContas) : [];
 
@@ -94,10 +94,9 @@ export default function AcessosAdminPage() {
               </div>
               <div className="mt-4 flex h-44 items-end gap-[2px] sm:gap-1" aria-hidden>
                 {dados.dias.map((d) => (
-                  <div key={d.dia} className="group relative flex h-full flex-1 flex-col justify-end" title={`${diaCurto(d.dia)}: ${d.visitantes} visitantes, ${d.logins} logins`}>
-                    <div className="relative w-full rounded-t-sm bg-zinc-600 group-hover:bg-zinc-400" style={{ height: `${(d.visitantes / maxVisitantes) * 100}%` }}>
-                      <div className="absolute bottom-0 left-1/4 w-1/2 rounded-t-sm bg-neon" style={{ height: d.visitantes ? `${Math.min(100, (d.logins / d.visitantes) * 100)}%` : 0 }} />
-                    </div>
+                  <div key={d.dia} className="flex h-full flex-1 items-end justify-center gap-px" title={`${diaCurto(d.dia)}: ${d.visitantes} visitantes, ${d.logins} logins`}>
+                    <div className="w-1/2 rounded-t-sm bg-zinc-500" style={{ height: `${(d.visitantes / maxBarra) * 100}%` }} />
+                    <div className="w-1/2 rounded-t-sm bg-neon" style={{ height: `${(d.logins / maxBarra) * 100}%` }} />
                   </div>
                 ))}
               </div>
