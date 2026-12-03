@@ -1,8 +1,8 @@
 # baixa o cofre (lucas-cofre/) para a pasta atual, mantendo as subpastas; o que ja existe com o mesmo tamanho e pulado
 # uso no PowerShell: cd pasta-destino ; powershell -ExecutionPolicy Bypass -File $HOME\Downloads\baixar-cofre.ps1 [subpasta/]
 param([string]$Sub = '')
-$Token = 'cole-o-token-aqui'
-$Site = 'https://bjjreplay.com.br/api/service'
+$Token = if ($env:COFRE_TOKEN) { $env:COFRE_TOKEN } else { 'cole-o-token-aqui' }
+$Site = if ($env:COFRE_SITE) { $env:COFRE_SITE } else { 'https://bjjreplay.com.br/api/service' }
 $H = @{ 'X-Service-Token' = $Token }
 $lista = Invoke-RestMethod -Headers $H -Uri "$Site/cofre?prefixo=$([uri]::EscapeDataString($Sub))"
 foreach ($a in $lista.arquivos) {
