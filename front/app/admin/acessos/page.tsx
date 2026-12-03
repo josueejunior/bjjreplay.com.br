@@ -40,7 +40,8 @@ export default function AcessosAdminPage() {
   }, [user, dias]);
 
   const maxVisitantes = Math.max(1, ...(dados?.dias.map((d) => d.visitantes) ?? [1]));
-  const recentes = dados ? [...dados.dias].reverse() : [];
+  // tabela só com dias que tiveram movimento; o gráfico mostra o período inteiro
+  const recentes = dados ? [...dados.dias].reverse().filter((d) => d.visitantes || d.logins || d.loginsFalhos || d.novasContas) : [];
 
   return (
     <AppShell>
@@ -120,8 +121,11 @@ export default function AcessosAdminPage() {
                     </tr>
                   </thead>
                   <tbody>
+                    {recentes.length === 0 && (
+                      <tr className="border-t border-zinc-800"><td colSpan={6} className="p-4 text-zinc-300">Nenhum acesso neste período.</td></tr>
+                    )}
                     {recentes.map((d) => (
-                      <tr key={d.dia} className={cn('border-t border-zinc-800', !d.visitantes && !d.logins && 'text-zinc-500')}>
+                      <tr key={d.dia} className="border-t border-zinc-800">
                         <td className="p-3 sm:p-4"><span className="text-zinc-100">{diaCurto(d.dia)}</span> <span className="text-sm text-zinc-400">{diaSemana(d.dia)}</span></td>
                         <td className="p-3 text-right tabular-nums sm:p-4">{d.visitantes}</td>
                         <td className="hidden p-4 text-right tabular-nums sm:table-cell">{d.visualizacoes}</td>
@@ -155,7 +159,7 @@ export default function AcessosAdminPage() {
             </div>
 
             <p className="mt-4 text-sm text-zinc-400">
-              Visitante é contado por aparelho (rede + navegador), sem robôs. A mesma pessoa no celular e no computador conta duas vezes.
+              Visitante é contado por aparelho (rede + navegador), sem robôs. A mesma pessoa no celular e no computador conta duas vezes. Dias sem nenhum acesso ficam fora da tabela.
               {dados.inicioDosDados && ` Dados desde ${diaCurto(dados.inicioDosDados)}.`}
             </p>
           </>
