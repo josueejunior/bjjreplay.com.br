@@ -1,3 +1,9 @@
+# lucas-portela (BJJ Replay) — onde parei (10/12/2026 18:1x, COCHILO)
+> FEITO HOJE: P1210-1 e-mail diário (1/dia por atleta, automático, só academias; gancho POST /api/service/entregas) definido com o Lucas. R2 conferido 17:2x-17:3x: campeonato quase vazio (1 arquivo 115 MB), lutas de hoje em bjj-replay/alliance-parnaiba/, cópia em lucas-cofre/rolas/. P1210-2: 18:02 enviado intro + prompt p/ ele mesmo tirar a cópia do cofre no script do Mac (revisar APROVADO, 201).
+> PENDENTE / LUCAS ESPERA: nada de nós com hora. DELE: aplicar o prompt e testar (P1210-2); ok p/ 3 buckets separados + mapa antes de mover; se apaga o arquivo que sobrou no campeonato; se limpa os rolas já copiados no cofre (classe C, nada apagado); logo/cores p/ a arte do e-mail (P1210-1); áudio ~2 min + vídeo do rosto (P1202-2).
+> PROMESSAS COM HORA: nenhuma.
+> PRÓXIMO: ao acordar, zap log + ~/contexto-clientes/lucas-portela/<dia>.md. P1210-1: montar template/arte do e-mail + disparo 1/dia no back (envio por qual serviço = conferir/decidir; nada de e-mail hoje no código) → camada de teste → líder → zap imagem antes de subir. Erro no script dele → pedir só a mensagem (sem token).
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (10/12/2026 10:0x)
 > 09:55 Lucas voltou de viagem: "vamos dar andamento". Respondido (revisar APROVADO, 2 msgs 201): "bom dia Lucas, bora" + pedido do áudio ~2 min da voz p/ fechar os 3 vídeos do Acervo (P1202-2). Demais pendências DELE seguem as da msg 09/12 21:43 (checkout, logo/faixa/subdomínio/e-mail/preços, curso, teste baixar-cofre).
 > PROMESSAS COM HORA: nenhuma. PRÓXIMO: áudio chegou → transcrever + repassar à p:2d-ciencia (acordar-agente.sh) → refazer vídeos → líder → zap.
