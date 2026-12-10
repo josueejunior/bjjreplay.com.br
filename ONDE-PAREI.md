@@ -117,3 +117,5 @@
 - Histórico anterior: git log deste arquivo.
 
 - 17:2x Lucas: 1 e-mail/dia sem repetir. Preocupado c/ R2: quer 3 áreas separadas (campeonato, bjj-replay/alliance-parnaiba, cofre pessoal sem interagir). Hoje: 3 prefixos no mesmo bucket bjj-campeonato. Proposto 3 buckets + mapa antes de mover; NADA movido/apagado (classe C). Aguardando ok.
+
+- 17:2x Lucas: campeonato nao tem mais nada (apagado mes passado). R2 medido: interno-2026-09/ 1 arquivo 115 MB (aula 16/11), cofre 1779, bjj-replay 42. E-mail diario so das academias. Perguntado se apaga o arquivo sobrando (classe C, nao apaguei).
