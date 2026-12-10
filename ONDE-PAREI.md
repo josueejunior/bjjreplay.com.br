@@ -121,3 +121,5 @@
 - 17:2x Lucas: campeonato nao tem mais nada (apagado mes passado). R2 medido: interno-2026-09/ 1 arquivo 115 MB (aula 16/11), cofre 1779, bjj-replay 42. E-mail diario so das academias. Perguntado se apaga o arquivo sobrando (classe C, nao apaguei).
 
 - 17:3x Lucas (audio): lutas novas vao pro campeonato? MEDIDO: nao. 6 de hoje em bjj-replay/alliance-parnaiba/<atleta>/, copia em lucas-cofre/rolas/ (script do Mac sobe 2x). Nome do bucket bjj-campeonato confunde no painel. Perguntado se tira a copia do cofre (script do Mac, nada alterado).
+
+- 18:0x P1210-2: Lucas 18:00 "manda o prompt que ajusto por aqui" (ele mesmo ajusta o script do Mac). ENVIADO 18:02/18:0x (201, revisar APROVADO): intro + prompt (subir luta só em bjj-replay/alliance-parnaiba via upload-url+entregas, tirar cópia em lucas-cofre/rolas/, manter rotina pessoal do cofre, token fora de log, mostrar diff e testar 1 luta). Livro aguardando. Já existentes no cofre/rolas NÃO apagados (classe C, decisão dele). PROMESSAS COM HORA: nenhuma. P1210-1 e-mail diário: falta só ele confirmar logo/cores; academias só.
