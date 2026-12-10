@@ -97,6 +97,7 @@
 - Josué: voz do Lucas = esta janela at:lucas-portela (saiu do so-agente.lista, commit fd6d4b2 no nucleo).
 - Enviado: "recebi, deixa eu olhar..." + 3 perguntas (campeonato x academias; quem dispara/ferramenta; atleta x lista).
 - Nosso código NÃO tem disparo de e-mail hoje (rg resend/nodemailer/smtp vazio). Arte/template: depois da resposta.
+- 17:2x Lucas: disparo AUTOMÁTICO pro atleta que recebeu a luta (gancho: POST /api/service/entregas, back/src/routes/service.routes.ts). Perguntado: 1 e-mail por luta ou junta no dia; campeonato x academias. Arte: aviso + nome + botão Assistir + marca; pedido logo/cores.
 
 ## PENDÊNCIAS / DECISÕES
 - Perguntar ao Lucas/Josué (não inventar): e-mail obrigatório no form? filtro R$ 45 mil como pergunta 1 (briefing 01/12; hoje é a 5)?
