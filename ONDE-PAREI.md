@@ -115,3 +115,5 @@
 - Referência: academia-bjjreplay/revisao/allugator-original.html (gitignored). Relatórios R2: bjjreplay/relatorios/r2-lista-apagar-2026-12-01.*; scripts/conferir-r2-lifecycle.sh.
 - Conversa: ~/contexto-clientes/lucas-portela/<dia>.md; `zap log lucas-portela`; regras ~/atendimento/atendimento-lucas-portela/REGRAS.md; `pedidos lucas-portela`.
 - Histórico anterior: git log deste arquivo.
+
+- 17:2x Lucas: 1 e-mail/dia sem repetir. Preocupado c/ R2: quer 3 áreas separadas (campeonato, bjj-replay/alliance-parnaiba, cofre pessoal sem interagir). Hoje: 3 prefixos no mesmo bucket bjj-campeonato. Proposto 3 buckets + mapa antes de mover; NADA movido/apagado (classe C). Aguardando ok.
