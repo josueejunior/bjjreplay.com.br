@@ -92,6 +92,12 @@
   enviadas.log antes (última msg nossa: 10:53). Msg curta: página nova no ar + link + prints; sem falar de valor; "eu" (sou o Josué para o cliente).
 - Livro: P1201-1 = previa; cliente="Página nova no ar para você ver..."; falta = prévia vista + material do Lucas.
 
+## 10/12 17:1x: P1210-1 e-mail diário "luta no ar" + arte
+- Lucas 17:06: 1 e-mail por dia conforme entrega das lutas (~95% automatizado), quer arte para o e-mail.
+- Josué: voz do Lucas = esta janela at:lucas-portela (saiu do so-agente.lista, commit fd6d4b2 no nucleo).
+- Enviado: "recebi, deixa eu olhar..." + 3 perguntas (campeonato x academias; quem dispara/ferramenta; atleta x lista).
+- Nosso código NÃO tem disparo de e-mail hoje (rg resend/nodemailer/smtp vazio). Arte/template: depois da resposta.
+
 ## PENDÊNCIAS / DECISÕES
 - Perguntar ao Lucas/Josué (não inventar): e-mail obrigatório no form? filtro R$ 45 mil como pergunta 1 (briefing 01/12; hoje é a 5)?
   vídeo/print real do app, foto do kit no tatame, razão social/CNPJ, FAQ comercial (prazo, parcelamento, contrato, garantia, repasse, menores),
