@@ -23,8 +23,8 @@ const clips = [
   },
   {
     src: LANDING_MEDIA.videos.features,
-    title: 'Seu replay em HD',
-    meta: 'Download e compartilhar',
+    title: 'Sua luta em 720p',
+    meta: 'Pronta para assistir e compartilhar',
   },
 ];
 
@@ -36,7 +36,7 @@ export function VideoReel() {
           Replays em <span className="text-neon-gradient">ação</span>
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base text-zinc-400 sm:text-lg">
-          Lutas reais capturadas pela boxe — do tatame direto para a sua biblioteca.
+          Lutas reais capturadas pelas câmeras — do tatame direto para a sua biblioteca.
         </p>
       </div>
 

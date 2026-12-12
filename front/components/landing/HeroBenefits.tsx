@@ -6,7 +6,7 @@ const items = [
   { icon: Play, text: 'Replay após cada luta' },
   { icon: Flame, text: 'IA reconhece o atleta' },
   { icon: BarChart3, text: 'Histórico por campeonato' },
-  { icon: Trophy, text: 'Download e compartilhar' },
+  { icon: Trophy, text: 'Assistir e compartilhar' },
 ];
 
 /** Faixa compacta de benefícios — logo abaixo do hero limpo. */

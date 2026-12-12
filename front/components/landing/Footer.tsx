@@ -3,7 +3,6 @@
 import { useState, type FormEvent, type ElementType } from 'react';
 import Link from 'next/link';
 import {
-  ArrowUpRight,
   BookOpen,
   CheckCircle2,
   Cloud,
@@ -34,15 +33,8 @@ import { Logo } from '@/components/brand/Logo';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils/cn';
 
-/** Dados de contato oficiais — fonte única para rodapé e links de suporte. */
 import { BETA_GRATUITO } from '@/lib/config/beta';
-const CONTATO = {
-  telefone: '(86) 98112-9272',
-  whatsapp: 'https://wa.me/5586981129272',
-  email: 'contato@bjjreplay.com.br',
-  cidade: 'Parnaíba — PI, Brasil',
-  cnpj: '60.823.969/0001-94',
-};
+import { CONTATO } from '@/lib/landing/contato';
 
 type FooterLink = { label: string; href: string; icon: ElementType };
 
@@ -91,12 +83,11 @@ const columns: { title: string; icon: ElementType; links: FooterLink[] }[] = [
 const highlights = [
   { icon: Video, label: 'Replay automático' },
   { icon: Cloud, label: 'Biblioteca na nuvem' },
-  { icon: Trophy, label: 'Ranking ao vivo' },
   { icon: Smartphone, label: 'App mobile' },
 ];
 
 const socials = [
-  { icon: Instagram, label: 'Instagram', href: 'https://instagram.com' },
+  { icon: Instagram, label: 'Instagram', href: CONTATO.instagram },
   { icon: Youtube, label: 'YouTube', href: 'https://youtube.com' },
   { icon: MessageCircle, label: 'WhatsApp', href: CONTATO.whatsapp },
   {
@@ -288,14 +279,6 @@ export function Footer() {
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="h-3.5 w-3.5 text-neon/50" />
               Dados protegidos
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CreditCard className="h-3.5 w-3.5 text-neon/50" />
-              Pagamento seguro
-            </span>
-            <span className="flex items-center gap-1.5">
-              <ArrowUpRight className="h-3.5 w-3.5 text-neon/50" />
-              Cancele em 2 cliques
             </span>
           </div>
 

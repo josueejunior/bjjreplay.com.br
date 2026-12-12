@@ -13,7 +13,7 @@ const barlow = Barlow_Condensed({ subsets: ['latin'], weight: ['700', '800'], va
 export const metadata: Metadata = {
   title: 'BJJ Replay — Seus replays de luta, automáticos',
   description:
-    'Replays de Jiu-Jitsu capturados pela boxe com IA. Biblioteca pessoal, histórico de lutas e streaming via CDN para atletas e academias.',
+    'Replays de Jiu-Jitsu capturados pelas câmeras da academia e editados com IA. Biblioteca pessoal, histórico de lutas e streaming via CDN para atletas e academias.',
   icons: {
     icon: [
       { url: '/favicon.ico?v=8', sizes: 'any' },

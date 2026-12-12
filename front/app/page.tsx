@@ -8,6 +8,7 @@ import { VideoReel } from '@/components/landing/VideoReel';
 import { CommunityGallery } from '@/components/landing/CommunityGallery';
 import { Testimonials } from '@/components/landing/Testimonials';
 import { Pricing } from '@/components/landing/Pricing';
+import { ParaAcademia } from '@/components/landing/ParaAcademia';
 import { Faq } from '@/components/landing/Faq';
 import { CtaFinal } from '@/components/landing/CtaFinal';
 import { BETA_GRATUITO } from '@/lib/config/beta';
@@ -26,6 +27,7 @@ export default function LandingPage() {
       <CommunityGallery />
       {!BETA_GRATUITO && <Testimonials />}
       {!BETA_GRATUITO && <Pricing />}
+      <ParaAcademia />
       <Faq />
       <CtaFinal />
       <Footer />

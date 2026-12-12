@@ -19,15 +19,15 @@ const steps = [
     step: '02',
     title: 'Lute no tatame',
     description:
-      'A boxe com IA reconhece você na luta, grava o combate e processa o replay automaticamente.',
+      'As câmeras gravam a aula e o sistema com IA reconhece você pelo rosto e edita a sua luta automaticamente.',
     image: LANDING_MEDIA.steps.fight,
   },
   {
     icon: Trophy,
     step: '03',
-    title: 'Evolua e suba no ranking',
+    title: 'Assista e evolua',
     description:
-      'Assista seus replays, analise cada posição e dispute o topo do ranking da sua academia.',
+      'Assista suas lutas no celular, analise cada posição e compartilhe com quem quiser.',
     image: LANDING_MEDIA.steps.ranking,
   },
 ];

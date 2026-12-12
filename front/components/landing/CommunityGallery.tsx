@@ -15,32 +15,32 @@ const rowA: GalleryItem[] = [
   {
     image: LANDING_MEDIA.community.guardPass,
     label: 'Passagem de guarda',
-    meta: '+120 XP',
+    meta: 'Treino',
   },
   {
     image: LANDING_MEDIA.community.matTraining,
     label: 'Aquecimento no tatame',
-    meta: 'Streak 12 dias',
+    meta: 'Aquecimento',
   },
   {
     image: LANDING_MEDIA.community.competition,
     label: 'Luta de campeonato',
-    meta: '+95 XP',
+    meta: 'Campeonato',
   },
   {
     image: LANDING_MEDIA.community.functional,
-    label: 'Rola técnica',
-    meta: 'Nível 8',
+    label: 'Luta técnica',
+    meta: 'Treino',
   },
   {
     image: LANDING_MEDIA.community.gym,
     label: 'Drill no tatame',
-    meta: '+60 XP',
+    meta: 'Drill',
   },
   {
     image: LANDING_MEDIA.community.grappling,
     label: 'Grappling intenso',
-    meta: 'Top 50 semanal',
+    meta: 'Treino',
   },
 ];
 
@@ -48,32 +48,32 @@ const rowB: GalleryItem[] = [
   {
     image: LANDING_MEDIA.community.boxing,
     label: 'Sparring no tatame',
-    meta: '+140 XP',
+    meta: 'Sparring',
   },
   {
     image: LANDING_MEDIA.community.strength,
     label: 'Finalização no tatame',
-    meta: 'Badge Atleta',
+    meta: 'Treino',
   },
   {
     image: LANDING_MEDIA.community.sweep,
     label: 'Raspagem no tatame',
-    meta: 'Streak 30 dias',
+    meta: 'Treino',
   },
   {
     image: LANDING_MEDIA.community.conditioning,
     label: 'Infantil no tatame',
-    meta: '+110 XP',
+    meta: 'Infantil',
   },
   {
     image: LANDING_MEDIA.community.kimono,
     label: 'Kimono e faixa',
-    meta: 'Nível 15',
+    meta: 'Treino',
   },
   {
     image: LANDING_MEDIA.community.olympic,
     label: 'Pódio IBJJF',
-    meta: 'Top 10 semanal',
+    meta: 'Campeonato',
   },
 ];
 
@@ -123,7 +123,7 @@ export function CommunityGallery() {
             Todo dia alguém <span className="text-neon-gradient">supera um limite</span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-zinc-400">
-            Treinos, rolas e campeonatos de jiu-jitsu — a comunidade BJJ Replay em ação.
+            Treinos, lutas e campeonatos de jiu-jitsu — a comunidade BJJ Replay em ação.
           </p>
         </motion.div>
       </div>

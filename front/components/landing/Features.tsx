@@ -3,12 +3,10 @@
 import { motion } from 'framer-motion';
 import {
   BarChart3,
-  Check,
-  Crown,
-  Download,
   Flame,
   Medal,
   Play,
+  Smartphone,
   Star,
   Sunrise,
   Trophy,
@@ -41,7 +39,6 @@ const miniBadges = [
   { icon: Star, earned: false },
 ];
 
-import { BETA_GRATUITO } from '@/lib/config/beta';
 export function Features() {
   return (
     <section id="features" className="relative overflow-hidden py-28 sm:py-36">
@@ -94,16 +91,6 @@ export function Features() {
             <span className="absolute right-4 top-4 rounded-md border border-white/10 bg-black/80 px-2 py-1 text-xs font-medium text-zinc-200 backdrop-blur-sm">
               15:12
             </span>
-            {/* Chip XP flutuante */}
-            <motion.span
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.6, duration: 0.5 }}
-              className="absolute bottom-4 right-4 flex items-center gap-1.5 rounded-full border border-neon/30 bg-black/80 px-3 py-1.5 text-xs font-semibold text-neon backdrop-blur-sm"
-            >
-              <Zap className="h-3.5 w-3.5" /> +120 XP ao concluir
-            </motion.span>
           </div>
 
           <div className="p-7">
@@ -118,12 +105,41 @@ export function Features() {
           </div>
         </motion.div>
 
+        {/* Entrega 720p */}
+        <motion.div
+          {...fadeUp}
+          transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
+          className="card-premium top-shine group flex flex-col rounded-3xl border border-zinc-800 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400/30 hover:shadow-[0_0_24px_rgba(52,211,153,0.12)]"
+        >
+          <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-400/10">
+            <Smartphone className="h-5 w-5 text-emerald-400" />
+          </span>
+          <h3 className="text-xl font-bold text-white">Sua luta em 720p</h3>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+            Pronta para assistir e compartilhar, direto no seu celular.
+          </p>
+        </motion.div>
+      </div>
+
+      {/* Em breve — recursos ainda não disponíveis no piloto */}
+      <div className="mt-20 text-center">
+        <span className="inline-flex items-center gap-2 rounded-full border border-neon/30 bg-neon/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-neon">
+          Em breve
+        </span>
+        <p className="mx-auto mt-4 max-w-xl text-base text-zinc-400">
+          Recursos que ainda não estão no piloto e chegam nas próximas versões.
+        </p>
+      </div>
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {/* Streaks e XP — com visual de progresso */}
         <motion.div
           {...fadeUp}
           transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
-          className="card-premium top-shine group flex flex-col rounded-3xl border border-zinc-800 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-red-500/30 hover:shadow-[0_0_24px_rgba(220,38,38,0.12)]"
+          className="card-premium top-shine group relative flex flex-col rounded-3xl border border-zinc-800 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-red-500/30 hover:shadow-[0_0_24px_rgba(220,38,38,0.12)]"
         >
+          <span className="absolute right-5 top-5 rounded-full border border-zinc-700 bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-300">
+            Em breve
+          </span>
           <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-red-500/10">
             <Flame className="h-5 w-5 text-red-400" />
           </span>
@@ -172,8 +188,11 @@ export function Features() {
         <motion.div
           {...fadeUp}
           transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
-          className="card-premium top-shine group flex flex-col rounded-3xl border border-zinc-800 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/30 hover:shadow-[0_0_24px_rgba(56,189,248,0.12)]"
+          className="card-premium top-shine group relative flex flex-col rounded-3xl border border-zinc-800 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/30 hover:shadow-[0_0_24px_rgba(56,189,248,0.12)]"
         >
+          <span className="absolute right-5 top-5 rounded-full border border-zinc-700 bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-300">
+            Em breve
+          </span>
           <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-sky-400/10">
             <BarChart3 className="h-5 w-5 text-sky-400" />
           </span>
@@ -208,8 +227,11 @@ export function Features() {
         <motion.div
           {...fadeUp}
           transition={{ duration: 0.5, delay: 0.2, ease: 'easeOut' }}
-          className="card-premium top-shine group flex flex-col rounded-3xl border border-zinc-800 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/30 hover:shadow-[0_0_24px_rgba(252,211,77,0.12)]"
+          className="card-premium top-shine group relative flex flex-col rounded-3xl border border-zinc-800 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/30 hover:shadow-[0_0_24px_rgba(252,211,77,0.12)]"
         >
+          <span className="absolute right-5 top-5 rounded-full border border-zinc-700 bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-300">
+            Em breve
+          </span>
           <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-amber-400/10">
             <Trophy className="h-5 w-5 text-amber-300" />
           </span>
@@ -259,8 +281,11 @@ export function Features() {
         <motion.div
           {...fadeUp}
           transition={{ duration: 0.5, delay: 0.3, ease: 'easeOut' }}
-          className="card-premium top-shine group flex flex-col rounded-3xl border border-zinc-800 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/30 hover:shadow-[0_0_24px_rgba(167,139,250,0.12)]"
+          className="card-premium top-shine group relative flex flex-col rounded-3xl border border-zinc-800 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/30 hover:shadow-[0_0_24px_rgba(167,139,250,0.12)]"
         >
+          <span className="absolute right-5 top-5 rounded-full border border-zinc-700 bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-300">
+            Em breve
+          </span>
           <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-violet-400/10">
             <Medal className="h-5 w-5 text-violet-400" />
           </span>
@@ -295,36 +320,6 @@ export function Features() {
           </p>
         </motion.div>
 
-        {/* Downloads — faixa horizontal full-width */}
-        <motion.div
-          {...fadeUp}
-          transition={{ duration: 0.5, delay: 0.15, ease: 'easeOut' }}
-          className="card-premium top-shine group flex flex-col gap-6 rounded-3xl border border-zinc-800 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400/30 hover:shadow-[0_0_24px_rgba(52,211,153,0.12)] sm:flex-row sm:items-center lg:col-span-3"
-        >
-          <div className="flex items-start gap-5 sm:flex-1">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-400/10">
-              <Download className="h-5 w-5 text-emerald-400" />
-            </span>
-            <div>
-              <h3 className="text-xl font-bold text-white">Downloads em HD e 4K</h3>
-              <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-zinc-400">
-                Baixe os treinos para assistir offline, onde estiver — na academia, na trilha ou
-                em viagem.
-              </p>
-            </div>
-          </div>
-
-          {!BETA_GRATUITO && (
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="flex items-center gap-2 rounded-full border border-zinc-700 bg-surface-raised px-4 py-2 text-xs font-semibold text-zinc-300">
-              <Check className="h-3.5 w-3.5 text-emerald-400" /> HD · Premium
-            </span>
-            <span className="flex items-center gap-2 rounded-full border border-violet-400/35 bg-violet-400/10 px-4 py-2 text-xs font-semibold text-violet-300">
-              <Crown className="h-3.5 w-3.5" /> 4K + IA · Black
-            </span>
-          </div>
-          )}
-        </motion.div>
       </div>
       </div>
     </section>

@@ -39,7 +39,7 @@ export function CtaFinal() {
           Seu replay começa com <span className="text-neon-gradient">um cadastro</span>
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-zinc-400 sm:text-lg">
-          Cadastre-se antes do campeonato. A boxe reconhece você na luta e entrega o vídeo na
+          Cadastre-se antes do campeonato. O sistema reconhece você na luta e entrega o vídeo na
           biblioteca — automaticamente.
         </p>
 

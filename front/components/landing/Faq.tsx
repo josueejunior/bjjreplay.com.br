@@ -14,14 +14,14 @@ const allFaqs = [
       'Sim. Com o plano Free você acessa 3 vídeos por semana, estatísticas básicas e badges iniciais — sem cartão de crédito. Faça upgrade só quando quiser mais.',
   },
   {
-    question: 'Como funciona o sistema de XP e ranking?',
+    question: 'Já está vendendo?',
     answer:
-      'Cada treino concluído gera XP. Streaks diários multiplicam seus pontos. O ranking semanal zera toda segunda-feira — todo mundo tem chance de chegar ao topo.',
+      'Ainda não. Estamos em piloto na Alliance Parnaíba até 31/12/2026, validando com atletas reais. Donos de academia podem entrar na lista das próximas vagas de parceiro.',
   },
   {
     question: 'Posso assistir aos vídeos no celular?',
     answer:
-      'Sim. A plataforma é responsiva e os replays funcionam em qualquer tela. Premium e Black também podem baixar em HD.',
+      'Sim. A plataforma funciona em qualquer tela e a sua luta chega em 720p, pronta para assistir e compartilhar.',
   },
   {
     question: 'O BJJ Replay funciona em qualquer campeonato?',
@@ -38,6 +38,11 @@ const allFaqs = [
     answer:
       'Sim, sem multa. Cancelamento em 2 cliques e você mantém o acesso até o fim do período pago.',
   },
+  {
+    question: 'Como funciona a privacidade?',
+    answer:
+      'O reconhecimento facial usa a selfie de cadastro, com consentimento do atleta, e os dados de rosto ficam no equipamento da academia. Menores de idade não entram no reconhecimento.',
+  },
 ];
 
 const faqs = BETA_GRATUITO
@@ -47,7 +52,7 @@ const faqs = BETA_GRATUITO
         answer:
           'Sim. Durante o beta na academia você recebe as suas lutas sem pagar nada. As lutas entregues no beta continuam suas depois que ele acabar.',
       },
-      ...allFaqs.filter((f) => /XP e ranking|celular|campeonato/.test(f.question)),
+      ...allFaqs.filter((f) => /vendendo|celular|campeonato|privacidade/.test(f.question)),
     ]
   : allFaqs;
 
