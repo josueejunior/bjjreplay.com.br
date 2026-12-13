@@ -73,7 +73,8 @@ function rowToApi(
     // O bucket já apagou (ou vai apagar) o arquivo: sem URL, a tela mostra "vídeo expirado" e não um player quebrado.
     item.expirado = true;
   } else if (row.status === 'ENTREGUE' && row.object_key) {
-    const url = assinarUrlR2(row.object_key);
+    const base = row.object_key.split('/').pop()?.replace(/\.mp4$/i, '') || `luta-${row.id_luta}`;
+    const url = assinarUrlR2(row.object_key, { baixarComo: base });
     if (url) item.url_horizontal = url;
   } else if (row.status === 'ENTREGUE' && row.url_horizontal) {
     item.url_horizontal = resolveCdnUrl(row.url_horizontal, DEMO_HORIZONTAL)!;
