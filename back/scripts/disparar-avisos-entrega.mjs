@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * Disparo diário de "sua luta está no ar" no BJJ Replay (academia).
- * Regras (P1210-1):
- * - No máximo 1 e-mail por atleta por dia, agrupando todas as lutas novas entregues.
+ * Disparo de "sua luta está no ar" no BJJ Replay (academia).
+ * Regras (P1210-1 + P1216-2):
+ * - Dispara 10 minutos após o upload da luta (agrupando as lutas que subiram nessa janela).
+ * - No máximo 1 e-mail por atleta por dia (fuso America/Sao_Paulo).
  * - Link direto para https://bjjreplay.com.br/biblioteca.
  * - Bloco + botão para seguir e marcar @bjjreplaybr no Instagram.
  *
@@ -12,26 +13,128 @@
  */
 import Database from "better-sqlite3";
 import nodemailer from "nodemailer";
+import { openSync, closeSync, unlinkSync, writeFileSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const VALENDO = process.argv.includes("--valendo");
-const db = new Database(join(process.cwd(), "data", "volt.db"));
+const rawAtraso = process.env.AVISO_ATRASO_MINUTOS;
+const ATRASO_MINUTOS = rawAtraso === undefined ? 10 : rawAtraso.trim() === "" ? NaN : Number(rawAtraso);
+if (!Number.isFinite(ATRASO_MINUTOS) || ATRASO_MINUTOS < 0) {
+  throw new Error(`AVISO_ATRASO_MINUTOS inválido: "${rawAtraso}"`);
+}
+const ATRASO_MS = ATRASO_MINUTOS * 60 * 1000;
+
+const DEFAULT_DB_PATH = join(process.cwd(), "data", "volt.db");
+const DB_PATH = process.env.VOLT_DB_PATH || DEFAULT_DB_PATH;
+const rawAgora = process.env.AVISO_AGORA_ISO;
+const AGORA_MS = rawAgora === undefined ? Date.now() : Date.parse(rawAgora);
+if (!Number.isFinite(AGORA_MS)) {
+  throw new Error(`AVISO_AGORA_ISO inválido: "${rawAgora}"`);
+}
+const AGORA = new Date(AGORA_MS);
+
+// Lock exclusivo de processo com recuperação de lock órfão (PID morto ou TTL > 15 min)
+const LOCK_PATH = process.env.AVISO_LOCK_PATH || `${DB_PATH}.avisos.lock`;
+const LOCK_TTL_MS = 15 * 60 * 1000;
+let lockFd = null;
+
+function tentarLimparLockOrfao() {
+  try {
+    const pid = Number(readFileSync(LOCK_PATH, "utf8").trim());
+    const st = statSync(LOCK_PATH);
+    const expirado = Date.now() - st.mtimeMs > LOCK_TTL_MS;
+    let vivo = false;
+    if (Number.isInteger(pid) && pid > 0) {
+      try {
+        process.kill(pid, 0);
+        vivo = true;
+      } catch (e) {
+        vivo = e && e.code === "EPERM";
+      }
+    }
+    if (!vivo || expirado) {
+      unlinkSync(LOCK_PATH);
+      return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
+const liberarLock = () => {
+  if (lockFd !== null) {
+    try { closeSync(lockFd); } catch {}
+    lockFd = null;
+    try { unlinkSync(LOCK_PATH); } catch {}
+  }
+};
+
+for (let tentativa = 0; tentativa < 2; tentativa++) {
+  try {
+    lockFd = openSync(LOCK_PATH, "wx");
+    try {
+      writeFileSync(lockFd, `${process.pid}\n`);
+    } catch (e) {
+      liberarLock();
+      throw e;
+    }
+    break;
+  } catch (err) {
+    if (err && err.code === "EEXIST") {
+      if (tentativa === 0 && tentarLimparLockOrfao()) continue;
+      console.log(`[${AGORA.toISOString()}] Outro disparo já está em andamento (${LOCK_PATH}); saindo.`);
+      process.exit(0);
+    }
+    throw err;
+  }
+}
+process.on("exit", liberarLock);
+process.on("SIGINT", () => { liberarLock(); process.exit(130); });
+process.on("SIGTERM", () => { liberarLock(); process.exit(143); });
+
+const diaBRT = (dateLike) =>
+  new Date(dateLike).toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+
+const parseTimestampUTC = (valor) => {
+  if (typeof valor !== "string" || !valor.trim()) return NaN;
+  const s = valor.trim();
+  // Normaliza formato SQLite "YYYY-MM-DD HH:MM:SS" sem fuso para ISO UTC
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/.test(s) && !/[zZ]|[+-]\d{2}:?\d{2}$/.test(s)) {
+    return Date.parse(s.replace(" ", "T") + "Z");
+  }
+  return Date.parse(s);
+};
+
+const db = new Database(DB_PATH);
 
 const cols = db.prepare("PRAGMA table_info(biblioteca_lutas)").all().map((c) => c.name);
 if (!cols.includes("aviso_enviado_em")) {
   db.exec("ALTER TABLE biblioteca_lutas ADD COLUMN aviso_enviado_em TEXT");
   // Marca entregas anteriores a hoje como históricas para não disparar retroativo antigo
-  const hojeBRT = new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
-  db.prepare("UPDATE biblioteca_lutas SET aviso_enviado_em = \x27HISTORICO\x27 WHERE data < ? AND substr(queued_at, 1, 10) < ?").run(hojeBRT, hojeBRT);
+  const hojeInit = diaBRT(AGORA);
+  db.prepare("UPDATE biblioteca_lutas SET aviso_enviado_em = 'HISTORICO' WHERE data < ? AND substr(queued_at, 1, 10) < ?").run(hojeInit, hojeInit);
 }
+db.exec("CREATE INDEX IF NOT EXISTS idx_biblioteca_lutas_aviso ON biblioteca_lutas (status, aviso_enviado_em)");
 
-const hojeBRT = new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+const hojeBRT = diaBRT(AGORA);
+const corte48hISO = new Date(AGORA_MS - 48 * 60 * 60 * 1000).toISOString();
 
-// Atletas que já receberam e-mail hoje não recebem segundo e-mail no mesmo dia
+// Atletas que já receberam e-mail hoje (em horário de Brasília) não recebem segundo e-mail no mesmo dia
 const jaRecebeuHoje = new Set(
   db
-    .prepare("SELECT DISTINCT aluno_id FROM biblioteca_lutas WHERE substr(aviso_enviado_em, 1, 10) = ?")
-    .all(hojeBRT)
+    .prepare(
+      `SELECT aluno_id, aviso_enviado_em
+         FROM biblioteca_lutas
+        WHERE aviso_enviado_em IS NOT NULL
+          AND aviso_enviado_em != 'HISTORICO'
+          AND aviso_enviado_em >= ?`
+    )
+    .all(corte48hISO)
+    .filter((r) => {
+      const ms = parseTimestampUTC(r.aviso_enviado_em);
+      return Number.isFinite(ms) && diaBRT(ms) === hojeBRT;
+    })
     .map((r) => r.aluno_id)
 );
 
@@ -41,19 +144,36 @@ const pendentes = db
             u.name, u.email
        FROM biblioteca_lutas l
        JOIN users u ON u.id = l.aluno_id
-      WHERE l.status = \x27ENTREGUE\x27
+      WHERE l.status = 'ENTREGUE'
         AND l.aviso_enviado_em IS NULL
       ORDER BY u.name, l.id_luta ASC`
   )
   .all();
 
-const porAtleta = new Map();
+const agrupado = new Map();
 for (const l of pendentes) {
   if (jaRecebeuHoje.has(l.aluno_id)) continue;
-  if (!porAtleta.has(l.aluno_id)) {
-    porAtleta.set(l.aluno_id, { nome: l.name, email: l.email, lutas: [] });
+  const ms = parseTimestampUTC(l.queued_at);
+  if (!Number.isFinite(ms)) {
+    console.error(`[${AGORA.toISOString()}] queued_at inválido na luta ${l.id_luta}: "${l.queued_at}" (ignorado)`);
+    continue;
   }
-  porAtleta.get(l.aluno_id).lutas.push(l);
+  if (!agrupado.has(l.aluno_id)) {
+    agrupado.set(l.aluno_id, { nome: l.name, email: l.email, lutas: [], primeiraMs: Infinity });
+  }
+  const entry = agrupado.get(l.aluno_id);
+  entry.lutas.push(l);
+  if (ms < entry.primeiraMs) entry.primeiraMs = ms;
+}
+
+const porAtleta = new Map();
+const aguardandoJanela = [];
+for (const [alunoId, entry] of agrupado.entries()) {
+  if (AGORA_MS - entry.primeiraMs >= ATRASO_MS) {
+    porAtleta.set(alunoId, entry);
+  } else {
+    aguardandoJanela.push(entry);
+  }
 }
 
 const escapar = (s) => String(s ?? "").replace(/[&<>"\x27]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -133,22 +253,40 @@ function montarHtml(atleta) {
 </html>`;
 }
 
-console.log(`[${new Date().toISOString()}] Disparo diário BJJ Replay (${VALENDO ? "VALENDO" : "ENSAIO"}) — atletas com luta nova: ${porAtleta.size}`);
+if (porAtleta.size > 0 || aguardandoJanela.length > 0 || !VALENDO) {
+  console.log(
+    `[${AGORA.toISOString()}] Disparo BJJ Replay (${VALENDO ? "VALENDO" : "ENSAIO"}, atraso ${ATRASO_MINUTOS}min) — prontos: ${porAtleta.size}, aguardando janela: ${aguardandoJanela.length}`
+  );
+}
 
 let transporter = null;
+const USAR_MOCK = process.env.AVISO_MOCK_TRANSPORT === "1";
+if (USAR_MOCK && DB_PATH === DEFAULT_DB_PATH) {
+  throw new Error("AVISO_MOCK_TRANSPORT=1 não é permitido contra o banco padrão de produção.");
+}
 if (VALENDO && porAtleta.size > 0) {
-  transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST || "smtp.hostinger.com",
-    port: Number(process.env.SMTP_PORT || 465),
-    secure: Number(process.env.SMTP_PORT || 465) === 465,
-    auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
-    },
-  });
+  if (USAR_MOCK) {
+    console.log(`[${AGORA.toISOString()}] MODO MOCK ATIVO (nenhum e-mail real será enviado)`);
+    transporter = { sendMail: async () => ({ messageId: "mock" }) };
+  } else {
+    transporter = nodemailer.createTransport({
+      host: process.env.SMTP_HOST || "smtp.hostinger.com",
+      port: Number(process.env.SMTP_PORT || 465),
+      secure: Number(process.env.SMTP_PORT || 465) === 465,
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      },
+    });
+  }
 }
 
 const marcar = db.prepare("UPDATE biblioteca_lutas SET aviso_enviado_em = ? WHERE id_luta = ?");
+const marcarLote = db.transaction((ts, lutas) => {
+  for (const l of lutas) {
+    marcar.run(ts, l.id_luta);
+  }
+});
 
 for (const [alunoId, atleta] of porAtleta.entries()) {
   const qtd = atleta.lutas.length;
@@ -162,10 +300,8 @@ for (const [alunoId, atleta] of porAtleta.entries()) {
         subject: assunto,
         html: montarHtml(atleta),
       });
-      const ts = new Date().toISOString();
-      for (const l of atleta.lutas) {
-        marcar.run(ts, l.id_luta);
-      }
+      const ts = AGORA.toISOString();
+      marcarLote(ts, atleta.lutas);
       console.log(`   -> ENVIADO (${ts})`);
     } catch (err) {
       console.error(`   -> ERRO ao enviar para ${atleta.email}:`, err.message);
