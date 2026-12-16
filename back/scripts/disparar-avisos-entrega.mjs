@@ -14,7 +14,7 @@
 import Database from "better-sqlite3";
 import nodemailer from "nodemailer";
 import { openSync, closeSync, unlinkSync, writeFileSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 const VALENDO = process.argv.includes("--valendo");
 const rawAtraso = process.env.AVISO_ATRASO_MINUTOS;
@@ -24,8 +24,8 @@ if (!Number.isFinite(ATRASO_MINUTOS) || ATRASO_MINUTOS < 0) {
 }
 const ATRASO_MS = ATRASO_MINUTOS * 60 * 1000;
 
-const DEFAULT_DB_PATH = join(process.cwd(), "data", "volt.db");
-const DB_PATH = process.env.VOLT_DB_PATH || DEFAULT_DB_PATH;
+const DEFAULT_DB_PATH = resolve(join(process.cwd(), "data", "volt.db"));
+const DB_PATH = resolve(process.env.VOLT_DB_PATH || DEFAULT_DB_PATH);
 const rawAgora = process.env.AVISO_AGORA_ISO;
 const AGORA_MS = rawAgora === undefined ? Date.now() : Date.parse(rawAgora);
 if (!Number.isFinite(AGORA_MS)) {
@@ -36,21 +36,30 @@ const AGORA = new Date(AGORA_MS);
 // Lock exclusivo de processo com recuperação de lock órfão (PID morto ou TTL > 15 min)
 const LOCK_PATH = process.env.AVISO_LOCK_PATH || `${DB_PATH}.avisos.lock`;
 const LOCK_TTL_MS = 15 * 60 * 1000;
+const LOCK_GRACE_MS = 5000;
 let lockFd = null;
 
 function tentarLimparLockOrfao() {
   try {
-    const pid = Number(readFileSync(LOCK_PATH, "utf8").trim());
     const st = statSync(LOCK_PATH);
-    const expirado = Date.now() - st.mtimeMs > LOCK_TTL_MS;
-    let vivo = false;
-    if (Number.isInteger(pid) && pid > 0) {
-      try {
-        process.kill(pid, 0);
-        vivo = true;
-      } catch (e) {
-        vivo = e && e.code === "EPERM";
+    const idadeMs = Date.now() - st.mtimeMs;
+    const rawPid = readFileSync(LOCK_PATH, "utf8").trim();
+    const pid = Number(rawPid);
+    const expirado = idadeMs > LOCK_TTL_MS;
+    if (!rawPid || !Number.isInteger(pid) || pid <= 0) {
+      // Evita TOCTOU logo após openSync antes do writeFileSync terminar
+      if (idadeMs > LOCK_GRACE_MS || expirado) {
+        unlinkSync(LOCK_PATH);
+        return true;
       }
+      return false;
+    }
+    let vivo = false;
+    try {
+      process.kill(pid, 0);
+      vivo = true;
+    } catch (e) {
+      vivo = e && e.code === "EPERM";
     }
     if (!vivo || expirado) {
       unlinkSync(LOCK_PATH);
@@ -127,7 +136,7 @@ const jaRecebeuHoje = new Set(
       `SELECT aluno_id, aviso_enviado_em
          FROM biblioteca_lutas
         WHERE aviso_enviado_em IS NOT NULL
-          AND aviso_enviado_em != 'HISTORICO'
+          AND aviso_enviado_em NOT IN ('HISTORICO', 'LIMITE_DIARIO')
           AND aviso_enviado_em >= ?`
     )
     .all(corte48hISO)
@@ -151,8 +160,12 @@ const pendentes = db
   .all();
 
 const agrupado = new Map();
+const bloqueadasLimiteDiario = [];
 for (const l of pendentes) {
-  if (jaRecebeuHoje.has(l.aluno_id)) continue;
+  if (jaRecebeuHoje.has(l.aluno_id)) {
+    bloqueadasLimiteDiario.push(l);
+    continue;
+  }
   const ms = parseTimestampUTC(l.queued_at);
   if (!Number.isFinite(ms)) {
     console.error(`[${AGORA.toISOString()}] queued_at inválido na luta ${l.id_luta}: "${l.queued_at}" (ignorado)`);
@@ -164,6 +177,13 @@ for (const l of pendentes) {
   const entry = agrupado.get(l.aluno_id);
   entry.lutas.push(l);
   if (ms < entry.primeiraMs) entry.primeiraMs = ms;
+}
+
+if (VALENDO && bloqueadasLimiteDiario.length > 0) {
+  const marcarLimite = db.prepare("UPDATE biblioteca_lutas SET aviso_enviado_em = 'LIMITE_DIARIO' WHERE id_luta = ?");
+  db.transaction((lutas) => {
+    for (const l of lutas) marcarLimite.run(l.id_luta);
+  })(bloqueadasLimiteDiario);
 }
 
 const porAtleta = new Map();

@@ -11,10 +11,11 @@
 import Database from "better-sqlite3";
 import { execFileSync } from "node:child_process";
 import { unlinkSync, existsSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 
-const SCRIPT = join(process.cwd(), "scripts", "disparar-avisos-entrega.mjs");
+const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), "disparar-avisos-entrega.mjs");
 const dbPath = "/tmp/test-avisos-10min-suite.db";
 const lockPath = `${dbPath}.avisos.lock`;
 
@@ -89,13 +90,18 @@ try {
   const db = new Database(dbPath);
   const envU2 = db.prepare("SELECT aviso_enviado_em FROM biblioteca_lutas WHERE id_luta IN (2, 3)").all();
   assert.equal(envU2.every((r) => r.aviso_enviado_em === "2026-12-16T17:10:00.000Z"), true);
-  // Nova luta do u2 mais tarde no mesmo dia NÃO deve gerar 2º e-mail
+  // Nova luta do u2 mais tarde no mesmo dia NÃO deve gerar 2º e-mail e, em --valendo, vira LIMITE_DIARIO
   db.prepare("INSERT INTO biblioteca_lutas VALUES (9, 'u2', 'ENTREGUE', '2026-12-16', '2026-12-16T18:00:00.000Z', 'aula-r3', '1', 300, NULL)").run();
   db.close();
-  const out3 = rodar([], { AVISO_AGORA_ISO: "2026-12-16T18:15:00.000Z" });
+  const out3 = rodar(["--valendo"], { AVISO_AGORA_ISO: "2026-12-16T18:15:00.000Z" });
   assert.doesNotMatch(out3, /u2@ex\.com/);
-  // Já u1 (que antes tinha 5 min) agora tem 70 min e DEVE ficar pronto
+  // Já u1 (que antes tinha 5 min) agora tem 70 min e DEVE disparar
   assert.match(out3, /Atleta Recente <u1@ex\.com>: 1 luta\(s\) \[1\]/);
+
+  // Na virada da meia-noite (00:02 BRT = 03:02Z do dia 17), a luta 9 (LIMITE_DIARIO) NÃO dispara de madrugada
+  const outMadrugada = rodar([], { AVISO_AGORA_ISO: "2026-12-17T03:02:00.000Z" });
+  assert.doesNotMatch(outMadrugada, /u2@ex\.com/);
+  assert.match(outMadrugada, /prontos: 0, aguardando janela: 0/);
 
   // 3. Lock exclusivo: PID vivo bloqueia; PID morto (órfão) é limpo automaticamente
   writeFileSync(lockPath, `${process.pid}\n`);
@@ -104,8 +110,8 @@ try {
   unlinkSync(lockPath);
 
   writeFileSync(lockPath, "9999999\n");
-  const outLockOrfao = rodar([], { AVISO_AGORA_ISO: "2026-12-16T18:15:00.000Z" });
-  assert.match(outLockOrfao, /Atleta Recente <u1@ex\.com>: 1 luta\(s\) \[1\]/);
+  const outLockOrfao = rodar([], { AVISO_AGORA_ISO: "2026-12-17T03:02:00.000Z" });
+  assert.match(outLockOrfao, /prontos: 0, aguardando janela: 0/);
 
   // 4. Validação de env inválido
   assert.throws(
