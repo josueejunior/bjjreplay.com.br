@@ -155,6 +155,7 @@ const pendentes = db
        JOIN users u ON u.id = l.aluno_id
       WHERE l.status = 'ENTREGUE'
         AND l.aviso_enviado_em IS NULL
+        AND l.retirada_em IS NULL
       ORDER BY u.name, l.id_luta ASC`
   )
   .all();
