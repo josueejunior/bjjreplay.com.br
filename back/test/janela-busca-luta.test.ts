@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { erroJanelaLuta } from '../src/lib/janela-luta.js';
+import { erroJanelaLuta } from '../src/lib/janela-busca-luta.js';
 
 const HOJE = '2026-12-18';
 

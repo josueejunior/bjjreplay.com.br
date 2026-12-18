@@ -5,7 +5,7 @@ import {
   CHAMADO_STATUS, CHAMADO_TIPOS, OPCOES_PROBLEMA, STATUS_DO_TIPO, atualizarChamado, chamadoPorId, chamadosDo,
   criarChamado, lerPrint, todosChamados, toChamado,
 } from '../lib/chamados.db.js';
-import { erroJanelaLuta } from '../lib/janela-luta.js';
+import { erroJanelaLuta } from '../lib/janela-busca-luta.js';
 import type { JwtPayload } from '../plugins/auth.js';
 
 /** Janela do "Não encontrei minha luta" em dias (igual ao NEXT_PUBLIC_LIMITE_DIAS_LUTA do front). */
