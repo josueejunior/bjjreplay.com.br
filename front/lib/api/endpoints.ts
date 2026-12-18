@@ -204,3 +204,31 @@ export async function getResumoAjuda(): Promise<ResumoAjuda> {
   const { data } = await api.get<ResumoAjuda>('/api/ajuda/resumo');
   return data;
 }
+
+/** Entrega de luta vista pelo admin, com o estado de retirada (Lucas 18/12). */
+export interface EntregaAdmin {
+  id: number;
+  atletaId: string;
+  atleta: string;
+  data: string;
+  entregueEm: string;
+  luta: string | null;
+  tatame: string | null;
+  titulo: string | null;
+  versao: number;
+  retirada: boolean;
+  motivo: string | null;
+  retiradaEm: string | null;
+  retiradaPor: string | null;
+}
+
+export async function getEntregasAdmin(params: { retiradas: boolean; busca?: string }): Promise<EntregaAdmin[]> {
+  const { data } = await api.get<EntregaAdmin[]>('/api/admin/entregas', {
+    params: { retiradas: params.retiradas ? '1' : '0', ...(params.busca && { busca: params.busca }) },
+  });
+  return data;
+}
+
+export async function definirRetiradaEntrega(id: number, body: { retirada: boolean; motivo?: string }): Promise<void> {
+  await api.patch(`/api/admin/entregas/${id}`, body);
+}

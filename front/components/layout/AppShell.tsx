@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { BarChart3, Clapperboard, Flag, GraduationCap, HeartHandshake, Inbox, LayoutDashboard, LogOut, Menu, Search, ShieldCheck, X } from 'lucide-react';
+import { BarChart3, Clapperboard, EyeOff, Flag, GraduationCap, HeartHandshake, Inbox, LayoutDashboard, LogOut, Menu, Search, ShieldCheck, X } from 'lucide-react';
 import { Logo } from '@/components/brand/Logo';
 import { BeltAvatar } from '@/components/ui/BeltAvatar';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -21,6 +21,7 @@ const navItems = [
   { href: '/relatar-problema', label: 'Relatar problema', icon: Flag, adminOnly: false, professorOnly: false, athleteOnly: true },
   { href: '/admin', label: 'Admin', icon: ShieldCheck, adminOnly: true, professorOnly: false, athleteOnly: false },
   { href: '/admin/chamados', label: 'Chamados', icon: Inbox, adminOnly: true, professorOnly: false, athleteOnly: false },
+  { href: '/admin/entregas', label: 'Entregas', icon: EyeOff, adminOnly: true, professorOnly: false, athleteOnly: false },
   { href: '/admin/acessos', label: 'Acessos', icon: BarChart3, adminOnly: true, professorOnly: false, athleteOnly: false },
 ];
 

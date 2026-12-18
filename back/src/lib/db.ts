@@ -127,6 +127,10 @@ ensureColumn('biblioteca_lutas', 'mat', 'mat TEXT');
 ensureColumn('biblioteca_lutas', 'duracao_s', 'duracao_s INTEGER');
 // Lucas 16/11: versão da entrega (o Mac reenvia a mesma luta recortada de novo); antigas contam como 1.
 ensureColumn('biblioteca_lutas', 'versao', 'versao INTEGER');
+// Lucas 18/12: entrega retirada do ar (luta errada ou de outra pessoa). Some do atleta, o vídeo fica no R2.
+ensureColumn('biblioteca_lutas', 'retirada_em', 'retirada_em TEXT');
+ensureColumn('biblioteca_lutas', 'retirada_motivo', 'retirada_motivo TEXT');
+ensureColumn('biblioteca_lutas', 'retirada_por', 'retirada_por TEXT');
 
 // ---- Mapeamento row → modelo ----
 

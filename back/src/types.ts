@@ -133,6 +133,9 @@ export interface LutaBibliotecaRow {
   mat?: string | null;
   duracao_s?: number | null;
   versao?: number | null;
+  retirada_em?: string | null;
+  retirada_motivo?: string | null;
+  retirada_por?: string | null;
 }
 
 export interface FotoBiblioteca {

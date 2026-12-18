@@ -14,6 +14,7 @@ import { bibliotecaRoutes } from './routes/biblioteca.routes.js';
 import { professorRoutes } from './routes/professor.routes.js';
 import { ajudaRoutes } from './routes/ajuda.routes.js';
 import { chamadosRoutes } from './routes/chamados.routes.js';
+import { entregasAdminRoutes } from './routes/entregas-admin.routes.js';
 import { matrixRoutes } from './routes/matrix.routes.js';
 import { serviceRoutes } from './routes/service.routes.js';
 import { metricasRoutes } from './routes/metricas.routes.js';
@@ -63,6 +64,7 @@ export function buildApp() {
   app.register(gamificationRoutes);
   app.register(usersRoutes);
   app.register(adminRoutes);
+  app.register(entregasAdminRoutes);
   app.register(bibliotecaRoutes);
   app.register(professorRoutes);
   app.register(matrixRoutes);

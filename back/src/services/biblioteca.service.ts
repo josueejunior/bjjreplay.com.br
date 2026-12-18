@@ -21,7 +21,7 @@ const PENDENTE_MS = 8_000;
 const PROCESSANDO_MS = 12_000;
 
 const selectByAluno = db.prepare(`
-  SELECT * FROM biblioteca_lutas WHERE aluno_id = ? ORDER BY data DESC, id_luta DESC
+  SELECT * FROM biblioteca_lutas WHERE aluno_id = ? AND retirada_em IS NULL ORDER BY data DESC, id_luta DESC
 `);
 
 const updateStatus = db.prepare(`
@@ -141,7 +141,7 @@ const selectByAcademy = db.prepare(`
   SELECT b.*, u.name AS aluno_name, u.plan AS aluno_plan, u.academy_name AS aluno_academy
   FROM biblioteca_lutas b
   JOIN users u ON u.id = b.aluno_id
-  WHERE u.role = 'atleta'
+  WHERE u.role = 'atleta' AND b.retirada_em IS NULL
   ORDER BY b.data DESC, b.id_luta DESC
 `);
 

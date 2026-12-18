@@ -16,6 +16,7 @@ import { assinarUrlR2, listarR2 } from '../lib/r2.js';
 import { montarObjectKey, proximaVersao, versaoDoObjectKey } from '../lib/caminho-entrega.js';
 import { CHAMADO_STATUS, CHAMADO_TIPOS, toChamado, type ChamadoStatus, type ChamadoTipo } from '../lib/chamados.db.js';
 import { chamadoParaServico } from '../lib/chamado-servico.js';
+import { definirRetirada } from '../lib/retirada-entrega.js';
 import type { LutaBibliotecaRow } from '../types.js';
 
 interface AtletaRow {
@@ -223,6 +224,8 @@ export async function serviceRoutes(app: FastifyInstance) {
    * Passo seguinte do Mac depois do POST (Lucas 16/11): `{"entregar": true}` libera a luta ao atleta. Hoje a entrega já
    * nasce `ENTREGUE` no POST, então liberar não muda nada e repetir não dá erro: responde 200 com o estado atual.
    * Aceita também a janela (`inicio_luta_s` + `fim_luta_s`), como o POST repetido; inválida devolve 400.
+   * `{"retirada": true, "motivo": "..."}` tira a entrega do ar (Lucas 18/12) e `{"retirada": false}` restaura; ver
+   * lib/retirada-entrega.ts. A resposta sempre traz `retirada`.
    */
   app.patch<{ Params: { id: string } }>(
     '/api/service/entregas/:id',
@@ -233,7 +236,10 @@ export async function serviceRoutes(app: FastifyInstance) {
           entregar: z.boolean().optional(),
           inicio_luta_s: z.number().optional(),
           fim_luta_s: z.number().optional(),
+          retirada: z.boolean().optional(),
+          motivo: z.string().trim().min(3, 'Informe o motivo').max(280).optional(),
         })
+        .refine((b) => b.retirada !== true || b.motivo, { message: 'Informe o motivo da retirada', path: ['motivo'] })
         .parse(request.body ?? {});
       const id = Number(request.params.id);
       const luta = Number.isInteger(id)
@@ -249,7 +255,12 @@ export async function serviceRoutes(app: FastifyInstance) {
           id,
         );
       }
-      return { id, entregue: true, versao: luta.versao ?? 1, objectKey: luta.object_key };
+      const ret =
+        body.retirada === undefined
+          ? null
+          : definirRetirada(db, id, { retirada: body.retirada, motivo: body.motivo, por: `servico:${request.servico?.label ?? '?'}` });
+      const retirada = ret ? ret.retirada : Boolean(luta.retirada_em);
+      return { id, entregue: !retirada, retirada, versao: luta.versao ?? 1, objectKey: luta.object_key };
     },
   );
 
