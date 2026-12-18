@@ -56,6 +56,10 @@ function criarBanco() {
   insL.run(7, "u4", "ENTREGUE", "2026-12-16", "2026-12-16T16:55:00.000Z", "aula-r2", "1", 300, null);
   // u5 tem queued_at inválido -> ignorado com erro, nunca dispara
   insL.run(8, "u5", "ENTREGUE", "2026-12-16", "data-invalida", "aula-r1", "1", 300, null);
+  // u6 teve a luta retirada do ar (P1218-4) -> nunca avisa
+  db.exec("ALTER TABLE biblioteca_lutas ADD COLUMN retirada_em TEXT");
+  insU.run("u6", "Atleta Retirada", "u6@ex.com");
+  db.prepare("INSERT INTO biblioteca_lutas (id_luta, aluno_id, status, data, queued_at, match_label, mat, duracao_s, retirada_em) VALUES (10, 'u6', 'ENTREGUE', '2026-12-16', '2026-12-16T16:55:00.000Z', 'aula-r1', '1', 300, '2026-12-16T17:00:00.000Z')").run();
   db.close();
 }
 
@@ -83,6 +87,7 @@ try {
   assert.doesNotMatch(out1, /u1@ex\.com/);
   assert.doesNotMatch(out1, /u3@ex\.com/);
   assert.doesNotMatch(out1, /u5@ex\.com/);
+  assert.doesNotMatch(out1, /u6@ex\.com/);
 
   // 2. Modo --valendo grava aviso_enviado_em e bloqueia 2ª luta no mesmo dia
   const out2 = rodar(["--valendo"]);
@@ -91,7 +96,7 @@ try {
   const envU2 = db.prepare("SELECT aviso_enviado_em FROM biblioteca_lutas WHERE id_luta IN (2, 3)").all();
   assert.equal(envU2.every((r) => r.aviso_enviado_em === "2026-12-16T17:10:00.000Z"), true);
   // Nova luta do u2 mais tarde no mesmo dia NÃO deve gerar 2º e-mail e, em --valendo, vira LIMITE_DIARIO
-  db.prepare("INSERT INTO biblioteca_lutas VALUES (9, 'u2', 'ENTREGUE', '2026-12-16', '2026-12-16T18:00:00.000Z', 'aula-r3', '1', 300, NULL)").run();
+  db.prepare("INSERT INTO biblioteca_lutas VALUES (9, 'u2', 'ENTREGUE', '2026-12-16', '2026-12-16T18:00:00.000Z', 'aula-r3', '1', 300, NULL, NULL)").run();
   db.close();
   const out3 = rodar(["--valendo"], { AVISO_AGORA_ISO: "2026-12-16T18:15:00.000Z" });
   assert.doesNotMatch(out3, /u2@ex\.com/);
