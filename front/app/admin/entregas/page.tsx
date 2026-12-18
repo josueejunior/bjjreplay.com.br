@@ -11,6 +11,9 @@ import { definirRetiradaEntrega, getEntregasAdmin, type EntregaAdmin } from '@/l
 import { dataHora } from '@/lib/chamados-rotulos';
 import { cn } from '@/lib/utils/cn';
 
+/** Espera depois da última tecla da busca antes de consultar. */
+const ESPERA_BUSCA_MS = 250;
+const MOTIVO_MINIMO = 3;
 const campo = 'h-11 rounded-lg border border-zinc-700 bg-surface-raised px-3 text-base text-zinc-100';
 
 /** Retirar do ar uma entrega errada (Lucas 18/12): some do atleta, o vídeo fica guardado e dá para restaurar. */
@@ -39,23 +42,26 @@ export default function EntregasAdminPage() {
   }, [authLoading, user, router]);
   useEffect(() => {
     if (!user?.isAdmin) return;
-    const t = setTimeout(() => void carregar(), 250);
+    const t = setTimeout(() => void carregar(), ESPERA_BUSCA_MS);
     return () => clearTimeout(t);
   }, [user, carregar]);
 
-  const aplicar = async (id: number, retirar: boolean) => {
+  const salvar = async (id: number, body: { retirada: boolean; motivo?: string }, falha: string) => {
     setSalvando(true);
     try {
-      await definirRetiradaEntrega(id, retirar ? { retirada: true, motivo: motivo.trim() } : { retirada: false });
+      await definirRetiradaEntrega(id, body);
       setAberta(null);
       setMotivo('');
       await carregar();
-    } catch {
-      setErro(retirar ? 'Não consegui retirar a entrega. Confira o motivo e tente de novo.' : 'Não consegui restaurar a entrega.');
+    } catch (err) {
+      const detalhe = (err as { response?: { data?: { detail?: string } } }).response?.data?.detail;
+      setErro(detalhe ? `${falha} ${detalhe}` : falha);
     } finally {
       setSalvando(false);
     }
   };
+  const retirar = (id: number) => salvar(id, { retirada: true, motivo: motivo.trim() }, 'Não consegui retirar a entrega.');
+  const restaurar = (id: number) => salvar(id, { retirada: false }, 'Não consegui restaurar a entrega.');
 
   return (
     <AppShell>
@@ -109,7 +115,7 @@ export default function EntregasAdminPage() {
                       </td>
                       <td className="block px-4 pb-3 pt-1 sm:table-cell sm:p-4">
                         {retiradas ? (
-                          <Button type="button" variant="secondary" disabled={salvando} onClick={() => void aplicar(e.id, false)}>Restaurar</Button>
+                          <Button type="button" variant="secondary" disabled={salvando} onClick={() => void restaurar(e.id)}>Restaurar</Button>
                         ) : (
                           <Button type="button" variant="secondary" onClick={() => { setAberta(aberta === e.id ? null : e.id); setMotivo(''); }}>
                             {aberta === e.id ? 'Cancelar' : 'Retirar entrega'}
@@ -118,16 +124,7 @@ export default function EntregasAdminPage() {
                       </td>
                     </tr>
                     {aberta === e.id && (
-                      <tr className="block bg-surface-raised/50 sm:table-row">
-                        <td colSpan={5} className="block p-5 sm:table-cell">
-                          <label htmlFor={`m-${e.id}`} className="block text-base font-medium text-zinc-200">Motivo da retirada</label>
-                          <input id={`m-${e.id}`} value={motivo} maxLength={280} onChange={(ev) => setMotivo(ev.target.value)}
-                            placeholder="Ex.: a dupla do vídeo é de outra pessoa" className={cn(campo, 'mt-2 w-full')} />
-                          <Button type="button" className="mt-3" disabled={salvando || motivo.trim().length < 3} onClick={() => void aplicar(e.id, true)}>
-                            Retirar do ar
-                          </Button>
-                        </td>
-                      </tr>
+                      <FormMotivoRetirada id={e.id} motivo={motivo} onMotivo={setMotivo} salvando={salvando} onRetirar={() => void retirar(e.id)} />
                     )}
                   </Fragment>
                 ))}
@@ -137,5 +134,22 @@ export default function EntregasAdminPage() {
         </Card>
       </div>
     </AppShell>
+  );
+}
+
+function FormMotivoRetirada({ id, motivo, onMotivo, salvando, onRetirar }: {
+  id: number; motivo: string; onMotivo: (m: string) => void; salvando: boolean; onRetirar: () => void;
+}) {
+  return (
+    <tr className="block bg-surface-raised/50 sm:table-row">
+      <td colSpan={5} className="block p-5 sm:table-cell">
+        <label htmlFor={`m-${id}`} className="block text-base font-medium text-zinc-200">Motivo da retirada</label>
+        <input id={`m-${id}`} value={motivo} maxLength={280} onChange={(ev) => onMotivo(ev.target.value)}
+          placeholder="Ex.: a dupla do vídeo é de outra pessoa" className={cn(campo, 'mt-2 w-full')} />
+        <Button type="button" className="mt-3" disabled={salvando || motivo.trim().length < MOTIVO_MINIMO} onClick={onRetirar}>
+          Retirar do ar
+        </Button>
+      </td>
+    </tr>
   );
 }
