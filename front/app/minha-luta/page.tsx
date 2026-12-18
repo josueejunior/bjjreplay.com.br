@@ -58,7 +58,7 @@ export default function MinhaLutaPage() {
         faltaram: Number(faltaram), observacao: observacao || null,
       });
       setHorario(''); setAdversario(''); setFaltaram('1'); setObservacao('');
-      toast(`Pedido recebido. ${AVISO_BUSCA_LUTA}`);
+      toast(`Recebido. ${AVISO_BUSCA_LUTA}`);
       await carregar();
     } catch (err) {
       const detalhe = (err as { response?: { data?: { detail?: string } } }).response?.data?.detail;

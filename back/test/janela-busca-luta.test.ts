@@ -21,3 +21,7 @@ test('atravessa a virada do mês', () => {
   assert.equal(erroJanelaLuta('2026-11-30', '2026-12-02', 2), null);
   assert.equal(erroJanelaLuta('2026-11-29', '2026-12-02', 2), 'Só dá para pedir a busca de lutas dos últimos 2 dias');
 });
+
+test('recusa data que não existe no calendário', () => {
+  assert.equal(erroJanelaLuta('2026-12-99', HOJE, 2), 'Data da luta inválida');
+});
