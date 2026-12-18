@@ -5,6 +5,7 @@ import {
   CHAMADO_STATUS, CHAMADO_TIPOS, OPCOES_PROBLEMA, STATUS_DO_TIPO, atualizarChamado, chamadoPorId, chamadosDo,
   criarChamado, lerPrint, todosChamados, toChamado,
 } from '../lib/chamados.db.js';
+import { erroJanelaLuta } from '../lib/janela-luta.js';
 import type { JwtPayload } from '../plugins/auth.js';
 
 /** Janela do "Não encontrei minha luta" em dias (igual ao NEXT_PUBLIC_LIMITE_DIAS_LUTA do front). */
@@ -28,7 +29,7 @@ export async function chamadosRoutes(app: FastifyInstance) {
 
   /**
    * "Minha luta não foi encontrada": vale para todo aluno logado, com dia e horário.
-   * Aceita até LIMITE_DIAS para trás.
+   * A busca roda de madrugada nas gravações, por isso só vale para os últimos LIMITE_DIAS dias.
    */
   app.post('/api/chamados/luta', { preHandler: [app.authenticate] }, async (request, reply) => {
     const payload = request.user as JwtPayload;
@@ -44,11 +45,8 @@ export async function chamadosRoutes(app: FastifyInstance) {
       .parse(request.body);
 
     const hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
-    if (body.data > hoje) return reply.code(400).send({ detail: 'A data da luta não pode ser no futuro' });
-    const dias = Math.floor((Date.parse(hoje) - Date.parse(body.data)) / 86_400_000);
-    if (dias > LIMITE_DIAS) {
-      return reply.code(400).send({ detail: `Só dá para pedir a busca de lutas dos últimos ${LIMITE_DIAS} dias` });
-    }
+    const foraDaJanela = erroJanelaLuta(body.data, hoje, LIMITE_DIAS);
+    if (foraDaJanela) return reply.code(400).send({ detail: foraDaJanela });
     const l = criarChamado({
       userId: payload.sub,
       tipo: 'luta_nao_encontrada',
