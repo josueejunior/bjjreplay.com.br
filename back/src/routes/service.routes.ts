@@ -15,6 +15,7 @@ import { exigirJanela } from '../lib/janela-luta.js';
 import { assinarUrlR2, listarR2 } from '../lib/r2.js';
 import { montarObjectKey, proximaVersao, versaoDoObjectKey } from '../lib/caminho-entrega.js';
 import { CHAMADO_STATUS, CHAMADO_TIPOS, toChamado, type ChamadoStatus, type ChamadoTipo } from '../lib/chamados.db.js';
+import { chamadoParaServico } from '../lib/chamado-servico.js';
 import type { LutaBibliotecaRow } from '../types.js';
 
 interface AtletaRow {
@@ -282,11 +283,7 @@ export async function serviceRoutes(app: FastifyInstance) {
            ORDER BY created_at DESC LIMIT @limite`,
         )
         .all({ status: status ?? null, tipo: tipo ?? null, desde: desde ? new Date(desde).toISOString() : null, limite });
-      return (linhas as Parameters<typeof toChamado>[0][]).map((l) => {
-        const { temPrint, ...resto } = toChamado(l);
-        void temPrint;
-        return l.tipo === 'erro' ? resto : { ...resto, atletaId: l.user_id };
-      });
+      return (linhas as Parameters<typeof toChamado>[0][]).map((l) => chamadoParaServico(toChamado(l), l.user_id));
     },
   );
 }
