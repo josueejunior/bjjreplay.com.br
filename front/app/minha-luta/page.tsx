@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { useToast } from '@/components/ui/Toast';
 import { getMeusChamados, pedirLutaNaoEncontrada } from '@/lib/api/endpoints';
-import { LIMITE_DIAS_LUTA } from '@/lib/config/beta';
+import { AVISO_BUSCA_LUTA, LIMITE_DIAS_LUTA } from '@/lib/config/beta';
 import { STATUS_CHAMADO, STATUS_DO_TIPO, dataHora } from '@/lib/chamados-rotulos';
 import { cn } from '@/lib/utils/cn';
 import type { Chamado } from '@/types';
@@ -58,7 +58,7 @@ export default function MinhaLutaPage() {
         faltaram: Number(faltaram), observacao: observacao || null,
       });
       setHorario(''); setAdversario(''); setFaltaram('1'); setObservacao('');
-      toast('Pedido recebido. Vamos procurar nas gravações.');
+      toast(`Recebido. ${AVISO_BUSCA_LUTA}`);
       await carregar();
     } catch (err) {
       const detalhe = (err as { response?: { data?: { detail?: string } } }).response?.data?.detail;
@@ -77,7 +77,10 @@ export default function MinhaLutaPage() {
         </h1>
         <p className="mt-2 text-base text-zinc-300">
           Lutou e o replay não apareceu? Avise aqui e procuramos de novo nas gravações da academia.
-          Informe o dia e o horário aproximado da luta. Dá para pedir a busca de lutas dos últimos {LIMITE_DIAS} dias.
+          Informe o dia e o horário aproximado da luta. Só conseguimos ir atrás das lutas dos últimos {LIMITE_DIAS} dias.
+        </p>
+        <p className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-base text-amber-100">
+          {AVISO_BUSCA_LUTA}
         </p>
 
         <Card className="mt-6">

@@ -5,10 +5,11 @@ import {
   CHAMADO_STATUS, CHAMADO_TIPOS, OPCOES_PROBLEMA, STATUS_DO_TIPO, atualizarChamado, chamadoPorId, chamadosDo,
   criarChamado, lerPrint, todosChamados, toChamado,
 } from '../lib/chamados.db.js';
+import { erroJanelaLuta } from '../lib/janela-busca-luta.js';
 import type { JwtPayload } from '../plugins/auth.js';
 
-/** Janela do "Não encontrei minha luta"; Lucas disse 10 e depois 7 (04/11) — por isso configurável. */
-const LIMITE_DIAS = Number(process.env.CHAMADOS_LIMITE_DIAS ?? 7) || 7;
+/** Janela do "Não encontrei minha luta" em dias (igual ao NEXT_PUBLIC_LIMITE_DIAS_LUTA do front). */
+const LIMITE_DIAS = Number(process.env.CHAMADOS_LIMITE_DIAS ?? 2) || 2;
 
 export async function chamadosRoutes(app: FastifyInstance) {
   /* -------------------------------- aluno -------------------------------- */
@@ -28,7 +29,7 @@ export async function chamadosRoutes(app: FastifyInstance) {
 
   /**
    * "Minha luta não foi encontrada": vale para todo aluno logado, com dia e horário.
-   * Lucas (04/11/2026): não aceita mais de 7 dias (05/11 14:47 "Boa" ao 7 dias; os 3 dias são só do Ajude) para trás.
+   * A busca roda de madrugada nas gravações, por isso só vale para os últimos LIMITE_DIAS dias.
    */
   app.post('/api/chamados/luta', { preHandler: [app.authenticate] }, async (request, reply) => {
     const payload = request.user as JwtPayload;
@@ -44,11 +45,8 @@ export async function chamadosRoutes(app: FastifyInstance) {
       .parse(request.body);
 
     const hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
-    if (body.data > hoje) return reply.code(400).send({ detail: 'A data da luta não pode ser no futuro' });
-    const dias = Math.floor((Date.parse(hoje) - Date.parse(body.data)) / 86_400_000);
-    if (dias > LIMITE_DIAS) {
-      return reply.code(400).send({ detail: `Só dá para pedir a busca de lutas dos últimos ${LIMITE_DIAS} dias` });
-    }
+    const foraDaJanela = erroJanelaLuta(body.data, hoje, LIMITE_DIAS);
+    if (foraDaJanela) return reply.code(400).send({ detail: foraDaJanela });
     const l = criarChamado({
       userId: payload.sub,
       tipo: 'luta_nao_encontrada',

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, AlertCircle, Send, Loader2 } from 'lucide-react';
 import { pedirLutaNaoEncontrada } from '@/lib/api/endpoints';
-import { LIMITE_DIAS_LUTA } from '@/lib/config/beta';
+import { AVISO_BUSCA_LUTA, LIMITE_DIAS_LUTA } from '@/lib/config/beta';
 
 interface LutaNaoApareceuModalProps {
   isOpen: boolean;
@@ -23,7 +23,7 @@ const campo =
   'w-full rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-base text-white placeholder-zinc-500 focus:border-neon focus:outline-none';
 const rotulo = 'mb-1.5 block text-base font-medium text-zinc-200';
 
-/** "Não encontrei minha luta": pede dia e horário, aceita até 7 dias para trás (Lucas 18:18 de 04/11; 05/11 14:47 "Boa"). */
+/** "Não encontrei minha luta": pede dia e horário, aceita até LIMITE_DIAS_LUTA dias para trás. */
 export function LutaNaoApareceuModal({ isOpen, onClose, inicial }: LutaNaoApareceuModalProps) {
   const hoje = useMemo(() => iso(0), []);
   const maisAntiga = useMemo(() => iso(LIMITE_DIAS), []);
@@ -99,7 +99,7 @@ export function LutaNaoApareceuModal({ isOpen, onClose, inicial }: LutaNaoAparec
             {success ? (
               <div className="rounded-xl border border-neon/30 bg-neon/10 p-4 text-center">
                 <p className="text-base font-medium text-neon">Pedido enviado!</p>
-                <p className="mt-1 text-base text-zinc-300">Vamos procurar nas gravações. Você acompanha em “Minha luta”.</p>
+                <p className="mt-1 text-base text-zinc-300">{AVISO_BUSCA_LUTA} Você acompanha em “Minha luta”.</p>
                 <Link href="/minha-luta" className="mt-3 inline-block text-base font-semibold text-white underline">Ver meus pedidos</Link>
               </div>
             ) : (
@@ -114,7 +114,7 @@ export function LutaNaoApareceuModal({ isOpen, onClose, inicial }: LutaNaoAparec
                     <input id="nl-hora" type="time" required value={horario} onChange={(e) => setHorario(e.target.value)} className={campo} />
                   </div>
                 </div>
-                <p className="-mt-2 text-sm text-zinc-400">Dá para pedir a busca de lutas dos últimos {LIMITE_DIAS} dias.</p>
+                <p className="-mt-2 text-sm text-zinc-400">Só conseguimos ir atrás das lutas dos últimos {LIMITE_DIAS} dias. {AVISO_BUSCA_LUTA}</p>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label htmlFor="nl-tatame" className={rotulo}>Tatame *</label>
