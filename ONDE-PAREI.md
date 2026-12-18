@@ -1,3 +1,6 @@
+# lucas-portela (BJJ Replay) — onde parei (18/12/2026 22:2x)
+> Lote 19:19 "Ok" do Lucas = ciente de que vou montar academia.bjjreplay.com.br no servidor; sem resposta necessária, lote fechado à mão. DNS ainda sem registro A (dig vazio 22:2x); chamar-josue 20261218-184002-7d40eb "sem resposta ainda". Resto igual ao bloco abaixo.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (18/12/2026 19:1x, COCHILO)
 > FEITO HOJE: P1218-2 no ar (luta só dos 2 últimos dias + aviso). P1218-3 no ar (atletaId em /api/service/chamados, avisado 18:01). P1218-4 retirada de entrega NO AR 18:3x (main b6f2615, backup /root/backups/bjjreplay-retirada-20261218-1827), Lucas avisado 18:33 p/ testar. P1217-1 bloco A promovido na Vercel (academia-bjjreplay.vercel.app) 18:4x. P1218-1 CANCELADO (CRM era engano; Lucas corrigiu 13:07, pedido real = P1218-2/-3).
 > LUCAS ESPERA DE NÓS: aviso de que a página das academias abre em academia.bjjreplay.com.br no servidor da Hostinger (prometido 18:4x "te aviso quando estiver abrindo no endereço certo", sem hora). bjjserver JÁ PRONTO (ver bloco 18:5x abaixo); BLOQUEIO = DNS A academia -> 167.88.44.199, classe C, chamar-josue 20261218-184002-7d40eb sem resposta.
