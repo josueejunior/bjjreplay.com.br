@@ -4,12 +4,13 @@
 export const BETA_GRATUITO = process.env.NEXT_PUBLIC_BETA_GRATUITO === 'true';
 
 /**
- * Até quantos dias para trás vale "Não encontrei minha luta". Lucas (04/11/2026): áudio das 17:44 falou
- * "10 dias" e "quinta da semana passada" (~7); às 18:18 escreveu "7 dias". Configurável sem mexer no código
- * Lucas 18/12/2026 13:13: "só conseguimos ir atrás das lutas dos dois últimos dias", processado de madrugada.
- * (NEXT_PUBLIC_LIMITE_DIAS_LUTA no front; CHAMADOS_LIMITE_DIAS no back — mantenha os dois iguais).
+ * Até quantos dias para trás vale "Não encontrei minha luta" (hoje 2: a busca roda de madrugada).
+ * Configurável: NEXT_PUBLIC_LIMITE_DIAS_LUTA no front e CHAMADOS_LIMITE_DIAS no back, com o mesmo valor.
  */
 export const LIMITE_DIAS_LUTA = Number(process.env.NEXT_PUBLIC_LIMITE_DIAS_LUTA ?? 2) || 2;
+
+/** Aviso ao aluno ao pedir a busca de uma luta. */
+export const AVISO_BUSCA_LUTA = 'O pedido é processado de madrugada: aguarde o retorno no próximo dia útil.';
 
 /** Perguntas do Córtex ('o que aconteceu na luta') no Ajude a melhorar. Lucas 05/11 14:48: 'sobre a pergunta não vamos usar agora'. */
 export const PERGUNTAS_CORTEX = process.env.NEXT_PUBLIC_PERGUNTAS_CORTEX === 'true';

@@ -7,7 +7,7 @@ import {
 } from '../lib/chamados.db.js';
 import type { JwtPayload } from '../plugins/auth.js';
 
-/** Janela do "Não encontrei minha luta"; Lucas disse 10 e depois 7 (04/11) e 2 em 18/12 — por isso configurável. */
+/** Janela do "Não encontrei minha luta" em dias (igual ao NEXT_PUBLIC_LIMITE_DIAS_LUTA do front). */
 const LIMITE_DIAS = Number(process.env.CHAMADOS_LIMITE_DIAS ?? 2) || 2;
 
 export async function chamadosRoutes(app: FastifyInstance) {
@@ -28,7 +28,7 @@ export async function chamadosRoutes(app: FastifyInstance) {
 
   /**
    * "Minha luta não foi encontrada": vale para todo aluno logado, com dia e horário.
-   * Lucas (04/11/2026) 7 dias; 18/12/2026 13:13 passou para 2 (processado de madrugada). Os 3 dias são só do Ajude.
+   * Aceita até LIMITE_DIAS para trás.
    */
   app.post('/api/chamados/luta', { preHandler: [app.authenticate] }, async (request, reply) => {
     const payload = request.user as JwtPayload;
