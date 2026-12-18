@@ -15,6 +15,7 @@ import { exigirJanela } from '../lib/janela-luta.js';
 import { assinarUrlR2, listarR2 } from '../lib/r2.js';
 import { montarObjectKey, proximaVersao, versaoDoObjectKey } from '../lib/caminho-entrega.js';
 import { CHAMADO_STATUS, CHAMADO_TIPOS, toChamado, type ChamadoStatus, type ChamadoTipo } from '../lib/chamados.db.js';
+import { chamadoParaServico } from '../lib/chamado-servico.js';
 import type { LutaBibliotecaRow } from '../types.js';
 
 interface AtletaRow {
@@ -255,7 +256,8 @@ export async function serviceRoutes(app: FastifyInstance) {
   /**
    * Chamados ("Relatar um problema", "Não encontrei minha luta", erro no site) só para LEITURA, para o agente do
    * Lucas (Claude no Mac mini) rastrear os problemas (P1105-4). Sai o que o chamado diz (id, datas, tipo, texto, luta,
-   * status); NÃO sai quem abriu (nome, e-mail, id do usuário), CPF nem print. Mesmo token de serviço do Mac.
+   * status) e, nos chamados de luta, o `atletaId` de quem pediu (o mesmo de /api/service/atletas e do POST de entregas),
+   * para o Mac subir a luta para o aluno certo (Lucas 18/12). NÃO sai nome, e-mail, CPF nem print.
    * Filtros: ?status=recebido&tipo=problema_luta&desde=<ISO>&limite=100 (padrão 100, máximo 500).
    */
   app.get<{ Querystring: { status?: string; tipo?: string; desde?: string; limite?: string } }>(
@@ -281,11 +283,7 @@ export async function serviceRoutes(app: FastifyInstance) {
            ORDER BY created_at DESC LIMIT @limite`,
         )
         .all({ status: status ?? null, tipo: tipo ?? null, desde: desde ? new Date(desde).toISOString() : null, limite });
-      return (linhas as Parameters<typeof toChamado>[0][]).map((l) => {
-        const { temPrint, ...resto } = toChamado(l);
-        void temPrint;
-        return resto;
-      });
+      return (linhas as Parameters<typeof toChamado>[0][]).map((l) => chamadoParaServico(toChamado(l), l.user_id));
     },
   );
 }
