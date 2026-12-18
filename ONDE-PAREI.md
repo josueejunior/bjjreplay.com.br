@@ -1,3 +1,11 @@
+# lucas-portela (BJJ Replay) — onde parei (18/12/2026 22:4x, COCHILO)
+> FEITO HOJE: P1218-2, P1218-3, P1218-4 (retirada) no ar; P1217-1 bloco A na Vercel; bjjserver pronto p/ academia.bjjreplay.com.br. Lote 19:19 "Ok" do Lucas fechado sem resposta.
+> LUCAS ESPERA DE NÓS: aviso quando academia.bjjreplay.com.br abrir (sem hora). BLOQUEIO = DNS A academia -> 167.88.44.199 (classe C), chamar-josue 20261218-184002-7d40eb sem resposta às 22:2x.
+> PENDENTE DELE: teste da retirada (P1218-4); leitura dos chamados com atletaId no Mac; ok do bloco B (P1217-1); CRM LEADS_API_URL (token com o Josué, fora do zap).
+> P1218-5 Valdisa v4 (prazo 21/12 18:00): revisar prints → líder → prévia no grupo (ver bloco 19:1x).
+> PROMESSAS COM HORA: nenhuma.
+> PRÓXIMO: ao acordar, zap log + arquivo do dia + chamar-josue --resposta 20261218-184002-7d40eb. DNS liberado → seguir "AO LIBERAR" do bloco 18:5x.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (18/12/2026 22:2x)
 > Lote 19:19 "Ok" do Lucas = ciente de que vou montar academia.bjjreplay.com.br no servidor; sem resposta necessária, lote fechado à mão. DNS ainda sem registro A (dig vazio 22:2x); chamar-josue 20261218-184002-7d40eb "sem resposta ainda". Resto igual ao bloco abaixo.
 > ANTES:
