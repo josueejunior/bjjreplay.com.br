@@ -1,3 +1,6 @@
+# lucas-portela (BJJ Replay) — onde parei (18/12/2026 22:0x)
+> Licitação: zip Documentos-Asteron-licitacao.zip enviado ao Lucas 22:0x por ordem do Josué via gerente (HTTP 201). Legenda revisada (trocado "CNDT nova" por "válida até 16/06/2027"). Lucas 21:22 "Certo" sem resposta necessária. Lembrete 19/12 10:55 segue agendado.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (18/12/2026 21:2x)
 > PROMESSA COM HORA: Lucas 21:19 (áudio) "tu me lembra amanhã às 11h" de falar com o amigo dele (quanto cobra / troca em serviço: site, chatbot) p/ licitação Cruzeiro do Oeste. Conversa é do Josué (respondeu áudio 21:19): sessão não respondeu. Agendado 20261219-1055-lembrar-lucas-11h-amigo-licita (chamar-josue + acorda sessão às 10:55). Josué avisado (chamar-josue 20261218-212034-9bd191). Se Josué disser "manda": enviar lembrete curto ao Lucas às 11h.
 > ANTES:
