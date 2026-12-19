@@ -1,4 +1,7 @@
 # lucas-portela (BJJ Replay) — onde parei (18/12/2026 21:2x)
+> PROMESSA COM HORA: Lucas 21:19 (áudio) "tu me lembra amanhã às 11h" de falar com o amigo dele (quanto cobra / troca em serviço: site, chatbot) p/ licitação Cruzeiro do Oeste. Conversa é do Josué (respondeu áudio 21:19): sessão não respondeu. Agendado 20261219-1055-lembrar-lucas-11h-amigo-licita (chamar-josue + acorda sessão às 10:55). Josué avisado (chamar-josue 20261218-212034-9bd191). Se Josué disser "manda": enviar lembrete curto ao Lucas às 11h.
+> ANTES:
+# lucas-portela (BJJ Replay) — onde parei (18/12/2026 21:2x)
 > Licitação Cruzeiro do Oeste (conversa do Josué com o Lucas, ao vivo pelo celular): Lucas 21:17 "Manda o edital" → enviados os 3 PDFs (aviso, TR 15 módulos, roteiro POC) por ordem do Josué via gerente, HTTP 201 x3. Pergunta 21:15 "MEI pode entrar?" ficou com o Josué (chamar-josue 20261218-211556-fd1a0c; aviso cita LC 123/2006). Josué respondeu ele mesmo 21:16 ("qualquer coisa eu mudo para MEI"). Sessão não puxa o assunto.
 > ANTES:
 # lucas-portela (BJJ Replay) — onde parei (18/12/2026 21:2x)
