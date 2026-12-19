@@ -1,4 +1,7 @@
 # lucas-portela (BJJ Replay) — onde parei (18/12/2026 21:2x)
+> Licitação Cruzeiro do Oeste (conversa do Josué com o Lucas, ao vivo pelo celular): Lucas 21:17 "Manda o edital" → enviados os 3 PDFs (aviso, TR 15 módulos, roteiro POC) por ordem do Josué via gerente, HTTP 201 x3. Pergunta 21:15 "MEI pode entrar?" ficou com o Josué (chamar-josue 20261218-211556-fd1a0c; aviso cita LC 123/2006). Josué respondeu ele mesmo 21:16 ("qualquer coisa eu mudo para MEI"). Sessão não puxa o assunto.
+> ANTES:
+# lucas-portela (BJJ Replay) — onde parei (18/12/2026 21:2x)
 > ORDEM DO JOSUÉ via gerente (FATOS 21:1x): enviada ao Lucas a lista de habilitação da licitação, 3 balões, revisar viva APROVADO, HTTP 201 x3. Conteúdo seguiu ~/dev/asteron/asteron-sdr/licitacoes/habilitacao/CHECKLIST.md (MEI: CNPJ+CCMEI; CNDs federal/estadual/municipal/FGTS/trabalhista; falência e recuperação judicial; atestados técnicos; declarações). Saiu a inscrição municipal/estadual e os 90 dias da versão do gerente (não estão no CHECKLIST). Conversa de negócio é do Josué: sessão não puxa o assunto. DNS academia segue pendente.
 > ANTES:
 # lucas-portela (BJJ Replay) — onde parei (18/12/2026 22:5x)
