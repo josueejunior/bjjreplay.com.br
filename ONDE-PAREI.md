@@ -1,3 +1,6 @@
+# lucas-portela (BJJ Replay) — onde parei (18/12/2026 22:5x)
+> Lote 21:10 ("Bora" / "Agora tem um nicho melhor do que licitação") = resposta à conversa que o PRÓPRIO Josué puxou às 21:06 pelo celular (licitações; não está no zap log). Assunto de negócio pessoal dele, não é suporte técnico: sessão NÃO respondeu, lote fechado à mão (inbox tratar). DNS academia ainda vazio, chamar-josue 20261218-184002-7d40eb sem resposta. Resto igual ao bloco abaixo.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (18/12/2026 22:4x, COCHILO)
 > FEITO HOJE: P1218-2, P1218-3, P1218-4 (retirada) no ar; P1217-1 bloco A na Vercel; bjjserver pronto p/ academia.bjjreplay.com.br. Lote 19:19 "Ok" do Lucas fechado sem resposta.
 > LUCAS ESPERA DE NÓS: aviso quando academia.bjjreplay.com.br abrir (sem hora). BLOQUEIO = DNS A academia -> 167.88.44.199 (classe C), chamar-josue 20261218-184002-7d40eb sem resposta às 22:2x.
