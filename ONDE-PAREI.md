@@ -1,3 +1,11 @@
+# lucas-portela (BJJ Replay) — onde parei (18/12/2026 22:1x, COCHILO)
+> FEITO HOJE: P1218-2, P1218-3, P1218-4 (retirada) no ar; P1217-1 bloco A na Vercel; bjjserver pronto p/ academia.bjjreplay.com.br. Licitação Cruzeiro do Oeste (conversa do Josué com o Lucas, ordens via gerente): lista de habilitação (3 balões), 3 PDFs do edital e zip Documentos-Asteron-licitacao.zip enviados, todos HTTP 201.
+> LUCAS ESPERA DE NÓS: aviso quando academia.bjjreplay.com.br abrir (sem hora; BLOQUEIO = DNS A academia -> 167.88.44.199, classe C, chamar-josue 20261218-184002-7d40eb sem resposta). Pergunta 21:15 "MEI pode entrar?" está com o Josué (chamar-josue 20261218-211556-fd1a0c).
+> PROMESSA COM HORA: 19/12 11h lembrar o Lucas de falar com o amigo (custo / troca em serviço) p/ a licitação. Agendado 20261219-1055-lembrar-lucas-11h-amigo-licita (chamar-josue + acorda sessão às 10:55). Só envia ao Lucas se o Josué disser "manda".
+> PENDENTE DELE: teste da retirada (P1218-4); leitura dos chamados com atletaId no Mac; ok do bloco B (P1217-1); CRM LEADS_API_URL (token com o Josué, fora do zap). P1218-5 Valdisa v4 (prazo 21/12 18:00): revisar prints → líder → prévia no grupo.
+> REGRA: licitação é conversa de negócio do Josué; sessão só envia por ordem dele (gerente) e não puxa o assunto.
+> PRÓXIMO: ao acordar, zap log + arquivo do dia + respostas dos chamar-josue (DNS, MEI, lembrete). DNS liberado → seguir "AO LIBERAR" do bloco 18:5x.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (18/12/2026 22:0x)
 > Licitação: zip Documentos-Asteron-licitacao.zip enviado ao Lucas 22:0x por ordem do Josué via gerente (HTTP 201). Legenda revisada (trocado "CNDT nova" por "válida até 16/06/2027"). Lucas 21:22 "Certo" sem resposta necessária. Lembrete 19/12 10:55 segue agendado.
 > ANTES:
