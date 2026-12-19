@@ -1,3 +1,6 @@
+# lucas-portela (BJJ Replay) — onde parei (19/12/2026 16:2x)
+> Prévia EN/ES (US$ 4,200.00 + Tax + Installation + Activation cobrados à parte; simulador com US$ 49,90) enviada 15:01: https://academia-bjjreplay-df2s5x786-josueejuniors-projects.vercel.app. Lucas 16:21 áudio "beleza, vou já dar uma olhada": sem resposta necessária, lote fechado à mão. AGUARDANDO o ok dele para subir pro site (academia.bjjreplay.com.br). Resto igual ao bloco abaixo.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (19/12/2026 13:2x)
 > P1217-1 NO AR: academia.bjjreplay.com.br com https (DNS criado pelo Josué ~12:5x, certbot ok, / 200, POST /api/lead 400, GET /api/leads 401). og:url/canonical/og:image no subdomínio (academia-bjjreplay commit, copiado p/ /var/www). Lucas avisado 12:58 (após correção, o 1º envio falhou por falta do --seco): "ignora o pedido do DNS" + link com cadeado (revisar APROVADO, 201). PENDENTE: bloco B só com ok; CRM dele trocar LEADS_API_URL p/ https://academia.bjjreplay.com.br/api/leads (token com o Josué, fora do zap); POST /api/lead com lead real não testado. Não convidei a testar o form.
 > ANTES:
