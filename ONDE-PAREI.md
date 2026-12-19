@@ -1,3 +1,7 @@
+# lucas-portela (BJJ Replay) — onde parei (19/12/2026 12:5x)
+> P1217-1 DNS: 12:49 pedido ao Lucas (3 msgs, revisar APROVADO, 201) criar na Hostinger dele o A academia -> 167.88.44.199 (TTL padrão) ou dar acesso de gerenciar o domínio; a API da Asteron dá "Customer does not own". Estado do pedido: aguardando. AO ELE FAZER: dig +short academia.bjjreplay.com.br -> certbot --nginx -d academia.bjjreplay.com.br -> og/canonical (bloco "AO LIBERAR" 18/12 18:5x) -> avisar Lucas. Se der acesso: credencial de terceiro = chamar-josue antes de usar.
+> Lease: usar o nome da própria janela (tmux:p:bjj), não atendimento:<cliente>.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (19/12/2026 10:0x, COCHILO)
 > FEITO HOJE: 09:47 Lucas mandou cartão "Giuliano Contador" (+55 86 99979-5908, contador da licitação) + áudio "já passei teu caso, tu fala que foi recomendação minha". Josué avisado (chamar-josue 20261219-094847-9a89d2). Por ordem do gerente 09:5x enviado ao Lucas "valeu Lucas, vou chamar o Giuliano" (revisar APROVADO, HTTP 201). Fato no revisor/FATOS.md.
 > REGRA: contato com o Giuliano é do Josué/gerente (texto aguardando ok do Josué): sessão NÃO escreve ao Giuliano. Licitação é conversa de negócio do Josué: só envia por ordem dele/gerente.
