@@ -1,3 +1,6 @@
+# lucas-portela (BJJ Replay) — onde parei (19/12/2026 09:4x)
+> Lote 09:47: Lucas mandou cartão de contato do amigo contador (licitação) + áudio "falo com ele... já passei teu caso, tu fala que foi recomendação minha". Falar com terceiro em nome do Josué = é dele: NÃO respondi o Lucas nem o contato; chamar-josue 20261219-094847-9a89d2; lote fechado à mão. Lembrete 11h (20261219-1055) ficou redundante (Josué lembrou o Lucas 09:01). DNS academia e MEI seguem com o Josué. Resto igual ao bloco abaixo.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (18/12/2026 22:1x, COCHILO)
 > FEITO HOJE: P1218-2, P1218-3, P1218-4 (retirada) no ar; P1217-1 bloco A na Vercel; bjjserver pronto p/ academia.bjjreplay.com.br. Licitação Cruzeiro do Oeste (conversa do Josué com o Lucas, ordens via gerente): lista de habilitação (3 balões), 3 PDFs do edital e zip Documentos-Asteron-licitacao.zip enviados, todos HTTP 201.
 > LUCAS ESPERA DE NÓS: aviso quando academia.bjjreplay.com.br abrir (sem hora; BLOQUEIO = DNS A academia -> 167.88.44.199, classe C, chamar-josue 20261218-184002-7d40eb sem resposta). Pergunta 21:15 "MEI pode entrar?" está com o Josué (chamar-josue 20261218-211556-fd1a0c).
