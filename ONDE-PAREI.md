@@ -1,3 +1,6 @@
+# lucas-portela (BJJ Replay) — onde parei (18/12/2026 21:2x)
+> ORDEM DO JOSUÉ via gerente (FATOS 21:1x): enviada ao Lucas a lista de habilitação da licitação, 3 balões, revisar viva APROVADO, HTTP 201 x3. Conteúdo seguiu ~/dev/asteron/asteron-sdr/licitacoes/habilitacao/CHECKLIST.md (MEI: CNPJ+CCMEI; CNDs federal/estadual/municipal/FGTS/trabalhista; falência e recuperação judicial; atestados técnicos; declarações). Saiu a inscrição municipal/estadual e os 90 dias da versão do gerente (não estão no CHECKLIST). Conversa de negócio é do Josué: sessão não puxa o assunto. DNS academia segue pendente.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (18/12/2026 22:5x)
 > Lote 21:10 ("Bora" / "Agora tem um nicho melhor do que licitação") = resposta à conversa que o PRÓPRIO Josué puxou às 21:06 pelo celular (licitações; não está no zap log). Assunto de negócio pessoal dele, não é suporte técnico: sessão NÃO respondeu, lote fechado à mão (inbox tratar). DNS academia ainda vazio, chamar-josue 20261218-184002-7d40eb sem resposta. Resto igual ao bloco abaixo.
 > ANTES:
