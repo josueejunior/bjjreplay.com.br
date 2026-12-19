@@ -1,3 +1,11 @@
+# lucas-portela (BJJ Replay) — onde parei (19/12/2026 16:3x, COCHILO)
+> FEITO HOJE: academia.bjjreplay.com.br no ar com https (P1217-1, Lucas avisado 12:58). Landing EN/ES ajustada a pedido dele (14:33-14:52): "Equipment starting at US$ 4,200.00 + Tax + Installation + Activation" cobrados à parte, simulador de faturamento/repasse com US$ 49,90, logo no topo e completa no rodapé; PT igual (R$ 45 mil já inclui implantação). Prévia enviada 15:01: https://academia-bjjreplay-df2s5x786-josueejuniors-projects.vercel.app. Lucas 16:21 áudio "beleza, vou já dar uma olhada": sem resposta, lote fechado à mão.
+> LUCAS ESPERA DE NÓS: subir a prévia EN/ES pro site quando ele der ok (sem hora). Pergunta 14:46 ainda sem resposta dele: no ES a frase toda em inglês ou "Equipos desde"?
+> AO APROVAR: promover a prévia na Vercel + copiar o index p/ /var/www/academia.bjjreplay.com.br no bjjserver (og/canonical no subdomínio) → conferir https 200 nos 3 idiomas → avisar no passado e pedir pra testar.
+> PROMESSAS COM HORA: nenhuma.
+> PENDENTE DELE: ok da prévia EN/ES; ok do bloco B (P1217-1); CRM LEADS_API_URL p/ https://academia.bjjreplay.com.br/api/leads (token com o Josué, fora do zap); teste da retirada (P1218-4); leitura dos chamados com atletaId no Mac; contador/licitação (é do Josué). P1218-5 Valdisa v4 (prazo 21/12 18:00): revisar prints → líder → prévia no grupo.
+> PRÓXIMO: ao acordar, zap log + ~/contexto-clientes/lucas-portela/<dia>.md. Ok da prévia → seguir AO APROVAR.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (19/12/2026 16:2x)
 > Prévia EN/ES (US$ 4,200.00 + Tax + Installation + Activation cobrados à parte; simulador com US$ 49,90) enviada 15:01: https://academia-bjjreplay-df2s5x786-josueejuniors-projects.vercel.app. Lucas 16:21 áudio "beleza, vou já dar uma olhada": sem resposta necessária, lote fechado à mão. AGUARDANDO o ok dele para subir pro site (academia.bjjreplay.com.br). Resto igual ao bloco abaixo.
 > ANTES:
