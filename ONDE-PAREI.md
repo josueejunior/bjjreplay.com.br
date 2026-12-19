@@ -1,3 +1,11 @@
+# lucas-portela (BJJ Replay) — onde parei (19/12/2026 10:0x, COCHILO)
+> FEITO HOJE: 09:47 Lucas mandou cartão "Giuliano Contador" (+55 86 99979-5908, contador da licitação) + áudio "já passei teu caso, tu fala que foi recomendação minha". Josué avisado (chamar-josue 20261219-094847-9a89d2). Por ordem do gerente 09:5x enviado ao Lucas "valeu Lucas, vou chamar o Giuliano" (revisar APROVADO, HTTP 201). Fato no revisor/FATOS.md.
+> REGRA: contato com o Giuliano é do Josué/gerente (texto aguardando ok do Josué): sessão NÃO escreve ao Giuliano. Licitação é conversa de negócio do Josué: só envia por ordem dele/gerente.
+> LUCAS ESPERA DE NÓS: aviso quando academia.bjjreplay.com.br abrir (sem hora; BLOQUEIO = DNS A academia -> 167.88.44.199, classe C, chamar-josue 20261218-184002-7d40eb sem resposta). Resposta do "MEI pode entrar?" está com o Josué (20261218-211556-fd1a0c).
+> PROMESSAS COM HORA: nenhuma nossa. Lembrete 11h (20261219-1055) ficou redundante (Josué lembrou o Lucas 09:01); se acordar por ele, não enviar nada.
+> PENDENTE DELE: teste da retirada (P1218-4); leitura dos chamados com atletaId no Mac; ok do bloco B (P1217-1); CRM LEADS_API_URL (token com o Josué, fora do zap); retorno do contador sobre documentos (certidões/declarações até 22/12, e-mail da licitação sai 23/12). P1218-5 Valdisa v4 (prazo 21/12 18:00): revisar prints → líder → prévia no grupo.
+> PRÓXIMO: ao acordar, zap log + ~/contexto-clientes/lucas-portela/<dia>.md + respostas dos chamar-josue (DNS, MEI, Giuliano). DNS liberado → seguir "AO LIBERAR" do bloco 18/12 18:5x.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (19/12/2026 09:4x)
 > Lote 09:47: Lucas mandou cartão de contato do amigo contador (licitação) + áudio "falo com ele... já passei teu caso, tu fala que foi recomendação minha". Falar com terceiro em nome do Josué = é dele: NÃO respondi o Lucas nem o contato; chamar-josue 20261219-094847-9a89d2; lote fechado à mão. Lembrete 11h (20261219-1055) ficou redundante (Josué lembrou o Lucas 09:01). DNS academia e MEI seguem com o Josué. Resto igual ao bloco abaixo.
 > 09:5x ORDEM DO GERENTE: cartão = "Giuliano Contador" (+55 86 99979-5908). Enviado ao Lucas "valeu Lucas, vou chamar o Giuliano" (revisar APROVADO, HTTP 201). Contato com o Giuliano é do Josué/gerente: sessão NÃO escreve a ele. Fato no revisor/FATOS.md.
