@@ -1,3 +1,6 @@
+# lucas-portela (BJJ Replay) — onde parei (21/12/2026 18:5x)
+> Lote 18:44 "Ok" do Lucas = ciente do lembrete do Josué 18:09 (notificação Matrez Food, boleto R$ 1.800 venceu 18/12). Fio jurídico/negócio do Josué: sessão NÃO respondeu, lote fechado à mão. Prévia EN/ES segue aguardando ok dele (sem resposta desde 19/12 16:21). Resto igual ao bloco abaixo.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (19/12/2026 16:3x, COCHILO)
 > FEITO HOJE: academia.bjjreplay.com.br no ar com https (P1217-1, Lucas avisado 12:58). Landing EN/ES ajustada a pedido dele (14:33-14:52): "Equipment starting at US$ 4,200.00 + Tax + Installation + Activation" cobrados à parte, simulador de faturamento/repasse com US$ 49,90, logo no topo e completa no rodapé; PT igual (R$ 45 mil já inclui implantação). Prévia enviada 15:01: https://academia-bjjreplay-df2s5x786-josueejuniors-projects.vercel.app. Lucas 16:21 áudio "beleza, vou já dar uma olhada": sem resposta, lote fechado à mão.
 > LUCAS ESPERA DE NÓS: subir a prévia EN/ES pro site quando ele der ok (sem hora). Pergunta 14:46 ainda sem resposta dele: no ES a frase toda em inglês ou "Equipos desde"?
