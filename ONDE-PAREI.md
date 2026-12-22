@@ -1,3 +1,9 @@
+# lucas-portela (BJJ Replay) — onde parei (22/12/2026 08:5x, COCHILO)
+> FEITO HOJE: P1212-1 prévia da landing enviada 08:31 (HTTP 201): https://bjjreplay-previa-landing-nrhfmq246-josueejuniors-projects.vercel.app. Lucas 08:38 no grupo: "Bom dia vou ja olhar" (sem resposta necessária, ordem do gerente).
+> PENDENTE DELE: ok da prévia da landing + decisão da data do piloto 31/12/2026; (antigos) ok da prévia EN/ES academia, bloco B P1217-1, CRM LEADS_API_URL, teste da retirada P1218-4.
+> PROMESSAS COM HORA: nenhuma.
+> PRÓXIMO: ao acordar, zap log + ~/contexto-clientes/lucas-portela/<dia>.md. Resposta dele → lease (asteron-ops lock acquire lucas-portela tmux:p:bjj), responder em até 5 min via revisar + zap. Ok → publicar a landing no site no ar, conferir, avisar no passado, mudar estado do P1212-1, depois link "Depoimentos" do rodapé (seção oculta no beta). Sem ok: NÃO publicar. Confirmar que a nota "falta ok…" ficou gravada em `pedidos lucas-portela`.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (22/12/2026 08:3x)
 > P1212-1: prévia da landing enviada ao Lucas 22/12 ~08:31 (HTTP 201, revisar APROVADO, 3 balões): https://bjjreplay-previa-landing-nrhfmq246-josueejuniors-projects.vercel.app. Antes: nada novo dele em 22/12 e o Josué não falou da landing no zap log. Sem cobrança/Matrez/Heim na mensagem.
 > AGUARDANDO: ok do Lucas na prévia + decisão da data do piloto 31/12/2026. NÃO publicar no site no ar sem o ok. Depois do ok: publicar e só então tratar o link "Depoimentos" do rodapé (seção oculta no beta).
