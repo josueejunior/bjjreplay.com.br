@@ -1,3 +1,7 @@
+# lucas-portela (BJJ Replay) — onde parei (22/12/2026 08:3x)
+> P1212-1: prévia da landing enviada ao Lucas 22/12 ~08:31 (HTTP 201, revisar APROVADO, 3 balões): https://bjjreplay-previa-landing-nrhfmq246-josueejuniors-projects.vercel.app. Antes: nada novo dele em 22/12 e o Josué não falou da landing no zap log. Sem cobrança/Matrez/Heim na mensagem.
+> AGUARDANDO: ok do Lucas na prévia + decisão da data do piloto 31/12/2026. NÃO publicar no site no ar sem o ok. Depois do ok: publicar e só então tratar o link "Depoimentos" do rodapé (seção oculta no beta).
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (21/12/2026 18:5x)
 > Lote 18:44 "Ok" do Lucas = ciente do lembrete do Josué 18:09 (notificação Matrez Food, boleto R$ 1.800 venceu 18/12). Fio jurídico/negócio do Josué: sessão NÃO respondeu, lote fechado à mão. Prévia EN/ES segue aguardando ok dele (sem resposta desde 19/12 16:21). Resto igual ao bloco abaixo.
 > ANTES:
