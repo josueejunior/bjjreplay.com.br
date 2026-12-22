@@ -8,7 +8,7 @@ import { PILOTO } from '@/lib/landing/piloto';
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-[100svh] items-end overflow-hidden pb-12 pt-40 sm:pb-16">
+    <section className="relative flex min-h-[100svh] items-end overflow-hidden pb-12 pt-56 sm:pb-16 sm:pt-40">
       <div className="absolute inset-0 bg-[url(/images/landing/ai-community-competition.jpg)] bg-cover bg-[center_30%]">
         <LandingVideo
           src={LANDING_MEDIA.heroVideo}
