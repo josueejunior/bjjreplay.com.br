@@ -29,7 +29,7 @@ export function Hero() {
         transition={{ duration: 0.7, ease: 'easeOut' }}
         className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8"
       >
-        <p className="text-sm font-semibold uppercase tracking-[.14em] text-zinc-300">
+        <p className="text-sm font-semibold uppercase tracking-[.14em] text-zinc-300 [text-shadow:0_1px_8px_rgba(0,0,0,0.85)]">
           Piloto na {PILOTO.academia} · para academias e atletas
         </p>
         <h1 className="mt-4 font-display text-[3.4rem] font-extrabold uppercase leading-[.92] text-white sm:text-8xl lg:text-[8.5rem]">

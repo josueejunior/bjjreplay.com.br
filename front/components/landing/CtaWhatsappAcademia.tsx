@@ -10,7 +10,7 @@ export function CtaWhatsappAcademia({ className, children }: { className?: strin
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'inline-flex min-h-[3.25rem] items-center justify-center rounded bg-bjj-red px-8 font-semibold text-white transition-colors hover:bg-red-800',
+        'inline-flex min-h-[3.25rem] items-center justify-center rounded bg-bjj-red px-8 text-center font-semibold text-white transition-colors hover:bg-red-800',
         className
       )}
     >
