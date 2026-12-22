@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { ArrowRight, Building2 } from 'lucide-react';
-import { WHATSAPP_ACADEMIA } from '@/lib/landing/contato';
+import { CtaWhatsappAcademia } from '@/components/landing/CtaWhatsappAcademia';
 
 export function ParaAcademia() {
   return (
@@ -25,14 +25,9 @@ export function ParaAcademia() {
           equipe. Para a academia, é retenção — o aluno se vê evoluindo — e uma receita nova com
           a assinatura dos atletas.
         </p>
-        <a
-          href={WHATSAPP_ACADEMIA}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-8 inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded bg-bjj-red px-8 text-base font-semibold text-white transition-colors hover:bg-red-800 sm:text-lg"
-        >
+        <CtaWhatsappAcademia className="mt-8 gap-2 text-base sm:text-lg">
           Falar sobre as vagas de parceiro fundador <ArrowRight className="h-4 w-4" />
-        </a>
+        </CtaWhatsappAcademia>
       </motion.div>
     </section>
   );

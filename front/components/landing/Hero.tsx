@@ -3,7 +3,8 @@
 import { motion } from 'framer-motion';
 import { LandingVideo } from '@/components/landing/LandingVideo';
 import { LANDING_MEDIA } from '@/lib/landing/media';
-import { WHATSAPP_ACADEMIA } from '@/lib/landing/contato';
+import { CtaWhatsappAcademia } from '@/components/landing/CtaWhatsappAcademia';
+import { PILOTO } from '@/lib/landing/piloto';
 
 export function Hero() {
   return (
@@ -29,7 +30,7 @@ export function Hero() {
         className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8"
       >
         <p className="text-sm font-semibold uppercase tracking-[.14em] text-zinc-300">
-          Piloto na Alliance Parnaíba · para academias e atletas
+          Piloto na {PILOTO.academia} · para academias e atletas
         </p>
         <h1 className="mt-4 font-display text-[3.4rem] font-extrabold uppercase leading-[.92] text-white sm:text-8xl lg:text-[8.5rem]">
           A luta acabou.
@@ -37,18 +38,11 @@ export function Hero() {
           <span className="text-bjj-red">O replay já está</span> no seu celular.
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-100 sm:text-xl">
-          8 câmeras gravam a aula, o sistema reconhece cada atleta pelo rosto, edita a luta
+          {PILOTO.cameras} câmeras gravam a aula, o sistema reconhece cada atleta pelo rosto, edita a luta
           com vários ângulos e entrega no celular dele. Sem ninguém filmar.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a
-            href={WHATSAPP_ACADEMIA}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[3.25rem] items-center justify-center rounded bg-bjj-red px-8 text-lg font-semibold text-white transition-colors hover:bg-red-800"
-          >
-            Sou dono de academia — quero conhecer
-          </a>
+          <CtaWhatsappAcademia className="text-lg">Sou dono de academia — quero conhecer</CtaWhatsappAcademia>
           <a
             href="#how-it-works"
             className="inline-flex min-h-[3.25rem] items-center justify-center rounded border border-zinc-600 px-8 text-lg font-semibold text-white transition-colors hover:border-zinc-300"
@@ -57,8 +51,8 @@ export function Hero() {
           </a>
         </div>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300">
-          Estamos em piloto na Alliance Parnaíba, com beta gratuito para os atletas até
-          31/12/2026. As próximas vagas são para academias parceiras.
+          Estamos em piloto na {PILOTO.academia}, com beta gratuito para os atletas até{' '}
+          {PILOTO.fimBeta}. As próximas vagas são para academias parceiras.
         </p>
       </motion.div>
     </section>

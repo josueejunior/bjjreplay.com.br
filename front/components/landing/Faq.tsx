@@ -6,55 +6,9 @@ import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 
 import { BETA_GRATUITO } from '@/lib/config/beta';
+import { perguntasDoFaq } from '@/lib/landing/faq';
 
-const allFaqs = [
-  {
-    question: 'O plano Free é grátis para sempre?',
-    answer:
-      'Sim. Com o plano Free você acessa 3 vídeos por semana, estatísticas básicas e badges iniciais — sem cartão de crédito. Faça upgrade só quando quiser mais.',
-  },
-  {
-    question: 'Já está vendendo?',
-    answer:
-      'Ainda não. Estamos em piloto na Alliance Parnaíba até 31/12/2026, validando com atletas reais. Donos de academia podem entrar na lista das próximas vagas de parceiro.',
-  },
-  {
-    question: 'Posso assistir aos vídeos no celular?',
-    answer:
-      'Sim. A plataforma funciona em qualquer tela e a sua luta chega em 720p, pronta para assistir e compartilhar.',
-  },
-  {
-    question: 'O BJJ Replay funciona em qualquer campeonato?',
-    answer:
-      'Integramos com federações parceiras via boxes nos eventos. A box reconhece atletas cadastrados e entrega o replay automaticamente na biblioteca.',
-  },
-  {
-    question: 'Qual a diferença entre Premium e Black?',
-    answer:
-      'Premium: vídeos ilimitados, HD e estatísticas avançadas. Black: tudo isso + 4K, análise com IA, acesso antecipado e suporte prioritário.',
-  },
-  {
-    question: 'Posso cancelar quando quiser?',
-    answer:
-      'Sim, sem multa. Cancelamento em 2 cliques e você mantém o acesso até o fim do período pago.',
-  },
-  {
-    question: 'Como funciona a privacidade?',
-    answer:
-      'O reconhecimento facial usa a selfie de cadastro, com consentimento do atleta, e os dados de rosto ficam no equipamento da academia. Menores de idade não entram no reconhecimento.',
-  },
-];
-
-const faqs = BETA_GRATUITO
-  ? [
-      {
-        question: 'O beta é gratuito mesmo?',
-        answer:
-          'Sim. Durante o beta na academia você recebe as suas lutas sem pagar nada. As lutas entregues no beta continuam suas depois que ele acabar.',
-      },
-      ...allFaqs.filter((f) => /vendendo|celular|campeonato|privacidade/.test(f.question)),
-    ]
-  : allFaqs;
+const faqs = perguntasDoFaq(BETA_GRATUITO);
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(null);
@@ -75,7 +29,7 @@ export function Faq() {
           const isOpen = open === i;
           return (
             <motion.div
-              key={faq.question}
+              key={faq.id}
               initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
