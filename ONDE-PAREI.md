@@ -1,3 +1,6 @@
+# lucas-portela (BJJ Replay) — onde parei (23/12/2026 11:5x)
+> Lote 11:57 (áudio Lucas: "me dá umas dicas de gerar imagem, as propagandas tão feias") = continuação da conversa que o PRÓPRIO Josué respondeu 11:57 ("Ele consegue montar em svg"), mesmo fio do lote 22/12 22:10. Josué ao vivo: sessão NÃO respondeu, lote fechado à mão. P1212-1 segue aguardando ok da prévia da landing + data do piloto 31/12. Resto igual ao bloco abaixo.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (23/12/2026 04:5x, COCHILO)
 > FEITO: lote 22/12 22:10 (Lucas: gerar imagem pelo claude/skill) já respondido pelo PRÓPRIO Josué 23:32 ("Nao da so pelo gpt mesmo"); sessão não enviou nada, lote fechado à mão.
 > LUCAS ESPERA DE NÓS: nada com hora. P1212-1: publicar a landing no site no ar SÓ depois do ok dele na prévia https://bjjreplay-previa-landing-nrhfmq246-josueejuniors-projects.vercel.app + decisão da data do piloto 31/12/2026.
