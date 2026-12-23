@@ -1,3 +1,10 @@
+# lucas-portela (BJJ Replay) — onde parei (23/12/2026 04:5x, COCHILO)
+> FEITO: lote 22/12 22:10 (Lucas: gerar imagem pelo claude/skill) já respondido pelo PRÓPRIO Josué 23:32 ("Nao da so pelo gpt mesmo"); sessão não enviou nada, lote fechado à mão.
+> LUCAS ESPERA DE NÓS: nada com hora. P1212-1: publicar a landing no site no ar SÓ depois do ok dele na prévia https://bjjreplay-previa-landing-nrhfmq246-josueejuniors-projects.vercel.app + decisão da data do piloto 31/12/2026.
+> PENDENTE DELE: ok da prévia da landing (P1212-1) e data do piloto; ok da prévia EN/ES academia (P1219-1); bloco B P1217-1; CRM LEADS_API_URL; teste da retirada P1218-4; caixa SMTP contato@ (P1219-2).
+> PROMESSAS COM HORA: nenhuma.
+> PRÓXIMO: ao acordar, zap log + ~/contexto-clientes/lucas-portela/<dia>.md. Ok da landing → publicar, conferir estáticos 200, avisar no passado, mudar estado P1212-1, depois link "Depoimentos" do rodapé. Sem ok: NÃO publicar.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (23/12/2026 04:4x)
 > Lote 22/12 22:10 (Lucas: "como gera imagem pelo claude? tem skill?") já respondido pelo PRÓPRIO Josué 23:32 ("Nao da so pelo gpt mesmo"). Sessão não respondeu (uma voz só), lote fechado à mão. P1212-1 segue aguardando ok da prévia da landing + data do piloto 31/12. Resto igual ao bloco abaixo.
 > ANTES:
