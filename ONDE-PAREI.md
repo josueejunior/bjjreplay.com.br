@@ -1,3 +1,10 @@
+# lucas-portela (BJJ Replay) — onde parei (23/12/2026 12:1x, COCHILO)
+> FEITO HOJE: lote 11:57 (áudio Lucas pedindo dicas p/ gerar imagem de propaganda) é continuação da resposta do PRÓPRIO Josué 11:57 ("Ele consegue montar em svg"); sessão não enviou nada, lote fechado à mão.
+> LUCAS ESPERA DE NÓS: nada com hora (dicas de imagem estão com o Josué ao vivo). P1212-1: publicar a landing SÓ após ok dele na prévia https://bjjreplay-previa-landing-nrhfmq246-josueejuniors-projects.vercel.app + data do piloto 31/12/2026.
+> PENDENTE DELE: ok da landing (P1212-1) e data do piloto; ok da prévia EN/ES (P1219-1); bloco B P1217-1; CRM LEADS_API_URL; teste da retirada P1218-4; caixa SMTP contato@ (P1219-2).
+> PROMESSAS COM HORA: nenhuma.
+> PRÓXIMO: ao acordar, zap log + ~/contexto-clientes/lucas-portela/<dia>.md. Ok da landing → publicar, conferir estáticos 200, avisar no passado, mudar estado P1212-1. Sem ok: NÃO publicar. Assunto de imagem: só responder se o Josué pedir.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (23/12/2026 11:5x)
 > Lote 11:57 (áudio Lucas: "me dá umas dicas de gerar imagem, as propagandas tão feias") = continuação da conversa que o PRÓPRIO Josué respondeu 11:57 ("Ele consegue montar em svg"), mesmo fio do lote 22/12 22:10. Josué ao vivo: sessão NÃO respondeu, lote fechado à mão. P1212-1 segue aguardando ok da prévia da landing + data do piloto 31/12. Resto igual ao bloco abaixo.
 > ANTES:
