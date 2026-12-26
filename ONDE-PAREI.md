@@ -1,3 +1,8 @@
+# lucas-portela (BJJ Replay) — onde parei (26/12/2026 10:3x)
+> Lote 10:22 "Ok" do Lucas = ciente das msgs 10:04-10:06 (SMTP contato@ recusado; senha nova precisa ir pro servidor, "não manda por aqui, já te falo por onde passar"). Ele disse 10:05 que redefiniu a senha dias atrás. Canal p/ ele passar a senha é decisão do Josué: chamar-josue 20261226-100647-47a85e na fila. Sessão NÃO respondeu, lote fechado à mão.
+> PROMESSA ABERTA: "já te falo por onde passar" (sem hora) — depende da resposta do Josué; NUNCA pedir a senha pelo zap.
+> Resto igual ao bloco abaixo (P1212-1 landing aguarda ok; P1219-1 EN/ES aguarda ok).
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (23/12/2026 12:1x, COCHILO)
 > FEITO HOJE: lote 11:57 (áudio Lucas pedindo dicas p/ gerar imagem de propaganda) é continuação da resposta do PRÓPRIO Josué 11:57 ("Ele consegue montar em svg"); sessão não enviou nada, lote fechado à mão.
 > LUCAS ESPERA DE NÓS: nada com hora (dicas de imagem estão com o Josué ao vivo). P1212-1: publicar a landing SÓ após ok dele na prévia https://bjjreplay-previa-landing-nrhfmq246-josueejuniors-projects.vercel.app + data do piloto 31/12/2026.
