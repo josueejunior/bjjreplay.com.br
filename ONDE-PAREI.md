@@ -1,3 +1,10 @@
+# lucas-portela (BJJ Replay) — onde parei (26/12/2026 10:5x, COCHILO)
+> FEITO HOJE: lote 10:22 "Ok" do Lucas (ciente: senha nova do SMTP contato@ vai pro servidor, não pelo zap) fechado sem envio. P1219-2 nota gravada (aguardando).
+> LUCAS ESPERA DE NÓS: "já te falo por onde passar" a senha (sem hora) — canal é decisão do Josué, chamar-josue 20261226-100647-47a85e na fila. NUNCA pedir a senha pelo zap. Enquanto isso e-mails das lutas e avisos de cadastro não saem.
+> PENDENTE DELE: ok da landing P1212-1 (prévia https://bjjreplay-previa-landing-nrhfmq246-josueejuniors-projects.vercel.app) + data do piloto 31/12; ok da prévia EN/ES P1219-1; bloco B P1217-1; CRM LEADS_API_URL; teste da retirada P1218-4.
+> PROMESSAS COM HORA: nenhuma.
+> PRÓXIMO: ao acordar, zap log + ~/contexto-clientes/lucas-portela/<dia>.md + chamar-josue --resposta 20261226-100647-47a85e. Josué definir canal → passar ao Lucas, pôr senha no servidor, testar SMTP, avisar no passado, mudar P1219-2. Ok da landing → publicar, conferir estáticos 200, avisar. Sem ok: NÃO publicar.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (26/12/2026 10:3x)
 > Lote 10:22 "Ok" do Lucas = ciente das msgs 10:04-10:06 (SMTP contato@ recusado; senha nova precisa ir pro servidor, "não manda por aqui, já te falo por onde passar"). Ele disse 10:05 que redefiniu a senha dias atrás. Canal p/ ele passar a senha é decisão do Josué: chamar-josue 20261226-100647-47a85e na fila. Sessão NÃO respondeu, lote fechado à mão.
 > PROMESSA ABERTA: "já te falo por onde passar" (sem hora) — depende da resposta do Josué; NUNCA pedir a senha pelo zap.
