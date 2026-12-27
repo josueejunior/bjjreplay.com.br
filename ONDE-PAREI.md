@@ -1,3 +1,12 @@
+# lucas-portela (BJJ Replay) — onde parei (27/12/2026 18:5x, COCHILO)
+> FEITO HOJE: 17:48 status do e-mail + acessos do site enviados; 17:55 pedido convite Hostinger; 18:36 Lucas "você já tem acesso ao Hostinger, pode criar" → medido: bjjreplay.com.br no portfolio da conta do Josué (compartilhado), API não cria caixa. Recibo 18:4x "recebi, deixa eu entrar na hostinger aqui e te falo" (APROVADO, 201).
+> LUCAS ESPERA DE NÓS: caixa avisos@bjjreplay.com.br criada e e-mails voltando a sair (sem hora; "te falo").
+> BLOQUEIO: login no hPanel com a senha pessoal do Josué = JOSUE (julgar). chamar-josue 20261227-183840-12976d sem resposta. P1219-2 = aguardando.
+> AO LIBERAR: criar avisos@ (senha forte só no .env do back no bjjserver, nunca no zap) → SMTP_USER/SMTP_PASS → pm2 restart bjj-replay-back → teste de envio real → avisar Lucas no passado → P1219-2 no-ar.
+> PENDENTE DELE: ok landing P1212-1 (prazo 28/12 12:00, piloto 31/12) e EN/ES P1219-1; bloco B P1217-1; CRM LEADS_API_URL; teste retirada P1218-4.
+> PROMESSAS COM HORA: nenhuma.
+> PRÓXIMO: ao acordar, zap log + ~/contexto-clientes/lucas-portela/<dia>.md + chamar-josue --resposta 20261227-183840-12976d. Sem ok do Josué: não logar no hPanel; não publicar landing sem ok do Lucas.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (27/12/2026 18:4x)
 > Lote 18:36 Lucas "Você ja tem acesso ao Hostinger pode criar" (= criar a caixa avisos@, pedida 17:55). Medido: bjjreplay.com.br aparece no portfolio da conta Hostinger do Josué (compartilhado); a API não cria caixa e o DNS dá "Customer does not own". Recibo enviado 18:4x "recebi, deixa eu entrar na hostinger aqui e te falo" (revisar APROVADO, 201).
 > BLOQUEIO: criar pelo hPanel = login com a senha pessoal do Josué + gerar senha nova (julgar=JOSUE). chamar-josue 20261227-183840-12976d (o 20261227-174923-eef864 ficou superado).
