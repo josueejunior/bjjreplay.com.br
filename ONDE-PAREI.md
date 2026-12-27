@@ -1,3 +1,9 @@
+# lucas-portela (BJJ Replay) — onde parei (27/12/2026 18:4x)
+> Lote 18:36 Lucas "Você ja tem acesso ao Hostinger pode criar" (= criar a caixa avisos@, pedida 17:55). Medido: bjjreplay.com.br aparece no portfolio da conta Hostinger do Josué (compartilhado); a API não cria caixa e o DNS dá "Customer does not own". Recibo enviado 18:4x "recebi, deixa eu entrar na hostinger aqui e te falo" (revisar APROVADO, 201).
+> BLOQUEIO: criar pelo hPanel = login com a senha pessoal do Josué + gerar senha nova (julgar=JOSUE). chamar-josue 20261227-183840-12976d (o 20261227-174923-eef864 ficou superado).
+> AO LIBERAR: criar avisos@bjjreplay.com.br (senha forte, só no .env do back no bjjserver, nunca no zap) → trocar SMTP_USER/SMTP_PASS → pm2 restart bjj-replay-back → testar envio real → avisar Lucas no passado → P1219-2.
+> PROMESSA: "te falo" sem hora (depende do Josué).
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (26/12/2026 10:5x, COCHILO)
 > FEITO HOJE: lote 10:22 "Ok" do Lucas (ciente: senha nova do SMTP contato@ vai pro servidor, não pelo zap) fechado sem envio. P1219-2 nota gravada (aguardando).
 > LUCAS ESPERA DE NÓS: "já te falo por onde passar" a senha (sem hora) — canal é decisão do Josué, chamar-josue 20261226-100647-47a85e na fila. NUNCA pedir a senha pelo zap. Enquanto isso e-mails das lutas e avisos de cadastro não saem.
