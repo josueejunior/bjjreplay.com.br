@@ -51,8 +51,7 @@ export function Hero() {
           </a>
         </div>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300">
-          Estamos em piloto na {PILOTO.academia}, com beta gratuito para os atletas até{' '}
-          {PILOTO.fimBeta}. As próximas vagas são para academias parceiras.
+          Estamos em piloto na {PILOTO.academia}. As próximas vagas são para academias parceiras.
         </p>
       </motion.div>
     </section>

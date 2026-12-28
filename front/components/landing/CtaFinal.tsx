@@ -56,9 +56,9 @@ export function CtaFinal() {
           </a>}
         </div>
 
-        <p className="mt-6 text-sm text-zinc-400">
-          {BETA_GRATUITO ? 'Beta gratuito na academia · sem cartão, sem cobrança' : 'Free para sempre · Upgrade quando quiser · Cancele em 2 cliques'}
-        </p>
+        {!BETA_GRATUITO && <p className="mt-6 text-sm text-zinc-400">
+          Free para sempre · Upgrade quando quiser · Cancele em 2 cliques
+        </p>}
         </div>
       </motion.div>
     </section>

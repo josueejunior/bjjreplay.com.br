@@ -1,6 +1,6 @@
 import { PILOTO } from './piloto.ts';
 
-export type FaqId = 'free' | 'vendendo' | 'celular' | 'campeonato' | 'planos' | 'cancelar' | 'privacidade' | 'beta';
+export type FaqId = 'free' | 'vendendo' | 'celular' | 'campeonato' | 'planos' | 'cancelar' | 'privacidade';
 export type FaqItem = { id: FaqId; question: string; answer: string };
 
 const TODAS: FaqItem[] = [
@@ -13,7 +13,7 @@ const TODAS: FaqItem[] = [
   {
     id: 'vendendo',
     question: 'Já está vendendo?',
-    answer: `Ainda não. Estamos em piloto na ${PILOTO.academia} até ${PILOTO.fimBeta}, validando com atletas reais. Donos de academia podem entrar na lista das próximas vagas de parceiro.`,
+    answer: `Ainda não. Estamos em piloto na ${PILOTO.academia}, validando com atletas reais. Donos de academia podem entrar na lista das próximas vagas de parceiro.`,
   },
   {
     id: 'celular',
@@ -47,17 +47,13 @@ const TODAS: FaqItem[] = [
   },
 ];
 
-const BETA: FaqItem = {
-  id: 'beta',
-  question: 'O beta é gratuito mesmo?',
-  answer:
-    'Sim. Durante o beta na academia você recebe as suas lutas sem pagar nada. As lutas entregues no beta continuam suas depois que ele acabar.',
-};
-
-/** No beta gratuito não se fala de plano, preço nem cancelamento (pedido do Lucas, 12/12/2026). */
+/**
+ * No beta gratuito não se fala de plano, preço nem cancelamento (pedido do Lucas, 12/12/2026), e a landing
+ * também não cita o beta gratuito (Lucas 28/12: "pode tirar o beta gratuito").
+ */
 const IDS_NO_BETA: FaqId[] = ['vendendo', 'celular', 'campeonato', 'privacidade'];
 
 export function perguntasDoFaq(betaGratuito: boolean): FaqItem[] {
   if (!betaGratuito) return TODAS;
-  return [BETA, ...TODAS.filter((f) => IDS_NO_BETA.includes(f.id))];
+  return TODAS.filter((f) => IDS_NO_BETA.includes(f.id));
 }

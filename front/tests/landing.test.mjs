@@ -11,25 +11,24 @@ test('WhatsApp da academia leva o número de vendas e a mensagem do dono codific
   assert.match(WHATSAPP_ACADEMIA, /text=Ol%C3%A1!%20Sou%20dono/);
 });
 
-test('no beta o FAQ começa pelo beta gratuito e não fala de plano, preço nem cancelamento', () => {
+test('no beta o FAQ não cita o beta gratuito nem fala de plano, preço ou cancelamento', () => {
   const faqs = perguntasDoFaq(true);
-  assert.deepEqual(faqs.map((f) => f.id), ['beta', 'vendendo', 'celular', 'campeonato', 'privacidade']);
+  assert.deepEqual(faqs.map((f) => f.id), ['vendendo', 'celular', 'campeonato', 'privacidade']);
   const texto = faqs.map((f) => `${f.question} ${f.answer}`).join(' ');
-  assert.doesNotMatch(texto, /Premium|Black|4K|\bHD\b|cancel|R\$/i);
+  assert.doesNotMatch(texto, /Premium|Black|4K|\bHD\b|cancel|R\$|beta|31\/12/i);
 });
 
 test('fora do beta o FAQ traz todas as perguntas, sem a do beta', () => {
   const ids = perguntasDoFaq(false).map((f) => f.id);
   assert.equal(ids.length, 7);
-  assert.ok(!ids.includes('beta'));
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test('a resposta "Já está vendendo?" usa a academia e o prazo do piloto', () => {
+test('a resposta "Já está vendendo?" usa a academia do piloto, sem prazo', () => {
   const vendendo = perguntasDoFaq(true).find((f) => f.id === 'vendendo');
   assert.equal(
     vendendo.answer,
-    `Ainda não. Estamos em piloto na ${PILOTO.academia} até ${PILOTO.fimBeta}, validando com atletas reais. Donos de academia podem entrar na lista das próximas vagas de parceiro.`
+    `Ainda não. Estamos em piloto na ${PILOTO.academia}, validando com atletas reais. Donos de academia podem entrar na lista das próximas vagas de parceiro.`
   );
-  assert.ok(vendendo.answer.includes('Alliance Parnaíba até 31/12/2026'));
+  assert.ok(vendendo.answer.includes('Alliance Parnaíba, validando'));
 });

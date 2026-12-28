@@ -7,7 +7,6 @@ import { Menu, X } from 'lucide-react';
 import { Logo } from '@/components/brand/Logo';
 import { Button } from '@/components/ui/Button';
 import { BETA_GRATUITO } from '@/lib/config/beta';
-import { BetaBar } from '@/components/landing/BetaBar';
 import { cn } from '@/lib/utils/cn';
 
 const allLinks = [
@@ -42,7 +41,6 @@ export function Navbar() {
           : 'border-b border-transparent bg-background/20 backdrop-blur-sm'
       )}
     >
-      <BetaBar />
       {scrolled && (
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-red-600/30 to-transparent" />
       )}
