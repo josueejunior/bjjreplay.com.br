@@ -1,3 +1,11 @@
+# lucas-portela (BJJ Replay) — onde parei (30/12/2026 13:2x, COCHILO)
+> FEITO HOJE: 12:51:40 resumo Taikai (3 ideias: ranking/pontos por academia, raio-x da luta, pacote de câmera; sem preço/prazo) e 12:52:03 "não surgiu mais nenhum projeto aí?" enviados por ordem do Josué via p:gerente (201). 12:57 Lucas "Nada". 13:06:44 "beleza lucas" (julgador, 201). Fiscal das sessões mandou PARAR: falas literais entregues ao p:gerente.
+> TRAVA: NÃO escrever ao Lucas nem registrar FATOS p/ passar revisão até o Josué responder (Lucas pediu "o Josué humano" 08:52). Chamadas: --de at:lucas-portela.
+> LUCAS ESPERA DE NÓS: nada com hora. P1230-1 aguarda ele escolher a prioridade das 3 ideias (escopo/preço/prazo só com o Josué).
+> PENDENTE DELE: ok da landing sem beta P1212-1 (https://bjjreplay-previa-landing-1azu7rxtb-josueejuniors-projects.vercel.app); canal seguro do acesso do e-mail P1219-2 (decisão do Josué, nunca senha pelo zap); EN/ES P1219-1.
+> PROMESSAS COM HORA: nenhuma.
+> PRÓXIMO: ao acordar, zap log + ~/contexto-clientes/lucas-portela/<dia>.md + recados do p:gerente/Josué. Só responder com ordem do Josué/gerente.
+> ANTES:
 # lucas-portela — onde parei (30/12/2026 12:5x)
 > Josué autorizou (via p:gerente): 12:51 enviado resumo Taikai (3 ideias, revisar APROVADO, 201); 12:52 "e me fala uma coisa, não surgiu mais nenhum projeto aí?" (APROVADO, 201). AGUARDANDO Lucas escolher prioridade e responder sobre projeto novo. Sem preço/prazo antes do Josué. Landing P1212-1 e acesso P1219-2 seguem.
 > ANTES:
