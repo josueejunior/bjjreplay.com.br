@@ -1,3 +1,6 @@
+# lucas-portela — onde parei (30/12/2026 12:5x)
+> Josué autorizou (via p:gerente): 12:51 enviado resumo Taikai (3 ideias, revisar APROVADO, 201); 12:52 "e me fala uma coisa, não surgiu mais nenhum projeto aí?" (APROVADO, 201). AGUARDANDO Lucas escolher prioridade e responder sobre projeto novo. Sem preço/prazo antes do Josué. Landing P1212-1 e acesso P1219-2 seguem.
+> ANTES:
 # lucas-portela — onde parei (30/12/2026 12:4x)
 > p:gerente: chamada urgente 20261230-123201-30c544 (só Josué). NÃO escrever ao Lucas nem abrir outra chamada até a resposta chegar nesta janela. "Eu falo com ele" → `asteron assumir lucas-portela` + entregar ao Josué ~/atendimento-lucas-portela/envio-pendente/P1230-1-resumo-para-josue.txt. "Manda o resumo" → lease + zap --seco + envio de ~/atendimento-lucas-portela/envio-pendente/P1230-1-resumo-taikai-30-12.txt (revisar APROVADO 12:4x, 4 balões, fato no FATOS.md). Chamadas: sempre --de at:lucas-portela.
 > ANTES:
