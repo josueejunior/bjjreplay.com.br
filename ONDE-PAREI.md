@@ -1,3 +1,6 @@
+# lucas-portela (BJJ Replay) — onde parei (30/12/2026 12:3x)
+> Lote 08:56 link taikaibrasil.com + 12:30 "E ai?". Lucas pediu 08:52 "Chama o Josué humano": sessão NÃO responde se passando por ele. Estudo pronto (P1230-1: ranking/XP por academia, raio-x da luta, oferta de câmera). chamar-josue reforçado → foi ao gerente (20261230-123135-f0021a); 1º chamado 20261230-085532-1bf182 sem resposta. Lote fechado à mão. PRÓXIMO: resposta do gerente/Josué decide quem fala; se mandar eu enviar, revisar + zap --seco. Landing P1212-1 e acesso P1219-2 seguem aguardando.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (27/12/2026 18:5x, COCHILO)
 > **28/12 10:0x P1212-1:** Lucas 09:44 "pode tirar o beta gratuito". Commit 3e1a713 tirou da landing (só texto; cobrança/env intocadas): frase do hero com 31/12, BetaBar, FAQ "O beta é gratuito mesmo?", prazo em "Já está vendendo?", linha do CTA final. Prévia nova enviada (HTTP 201): https://bjjreplay-previa-landing-1azu7rxtb-josueejuniors-projects.vercel.app (esteira APROVADO 10:01, prints revisao-p1212-1/v7). Deploy da prévia: git archive do commit + `npx -y vercel@50 link --yes --project bjjreplay-previa-landing --scope josueejuniors-projects` + `vercel deploy --yes --build-env/--env NEXT_PUBLIC_BETA_GRATUITO=true NEXT_PUBLIC_USE_MOCKS=false`. AGUARDANDO ok escrito dele; só então publicar no bjjreplay.com.br.
 
