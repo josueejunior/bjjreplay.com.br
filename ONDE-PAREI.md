@@ -1,3 +1,6 @@
+# lucas-portela — onde parei (30/12/2026 12:4x)
+> p:gerente: chamada urgente 20261230-123201-30c544 (só Josué). NÃO escrever ao Lucas nem abrir outra chamada até a resposta chegar nesta janela. "Eu falo com ele" → `asteron assumir lucas-portela` + entregar ao Josué ~/atendimento-lucas-portela/envio-pendente/P1230-1-resumo-para-josue.txt. "Manda o resumo" → lease + zap --seco + envio de ~/atendimento-lucas-portela/envio-pendente/P1230-1-resumo-taikai-30-12.txt (revisar APROVADO 12:4x, 4 balões, fato no FATOS.md). Chamadas: sempre --de at:lucas-portela.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (30/12/2026 12:3x)
 > Lote 08:56 link taikaibrasil.com + 12:30 "E ai?". Lucas pediu 08:52 "Chama o Josué humano": sessão NÃO responde se passando por ele. Estudo pronto (P1230-1: ranking/XP por academia, raio-x da luta, oferta de câmera). chamar-josue reforçado → foi ao gerente (20261230-123135-f0021a); 1º chamado 20261230-085532-1bf182 sem resposta. Lote fechado à mão. PRÓXIMO: resposta do gerente/Josué decide quem fala; se mandar eu enviar, revisar + zap --seco. Landing P1212-1 e acesso P1219-2 seguem aguardando.
 > ANTES:
