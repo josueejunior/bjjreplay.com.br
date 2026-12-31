@@ -1,3 +1,12 @@
+# lucas-portela (BJJ Replay) — onde parei (31/12/2026 13:3x, COCHILO)
+> FEITO HOJE (P1231-1): Lucas 12:55 print painel wemessonphb + "verifica se entrou como kids" → 12:57 respondido: adulto, faixa roxa, 82 kg, sem nascimento/responsável. 13:00 "a foto passou?" → 13:01 salva (corpo inteiro, kimono azul). 13:03 "não dá para ler o rosto, tirar os vetores" (vetor é feito no Mac dele) → 13:05 atleta troca no Perfil por selfie de frente, Lucas roda os vetores de novo e avisa. Todos revisar APROVADO, HTTP 201.
+> TRAVA (FISCAL 13:1x): NÃO escrever ao Lucas até o Josué responder. Falas literais (30/12 12:51/12:52/13:06 + 31/12 12:57/13:01/13:05) entregues ao p:gerente. NÃO registrar mais nada no FATOS.md do revisor para passar revisão (4 linhas de 31/12 13:0x já estão lá; remover só se o gerente mandar). Lease liberado.
+> LUCAS ESPERA DE NÓS: nada com hora. Ele é quem avisa se o rosto foi lido após a troca da foto.
+> PENDENTE DELE: ok landing P1212-1; canal seguro avisos@ P1219-2 (Josué, chamada 20261231-105227-5b0362); EN/ES P1219-1; prioridade Taikai P1230-1.
+> PROMESSAS COM HORA: nenhuma.
+> IDEIA (não oferecida): validar tamanho do rosto no upload da foto do cadastro.
+> PRÓXIMO: ao acordar, ver resposta do p:gerente/Josué antes de qualquer envio; zap log + ~/contexto-clientes/lucas-portela/<dia>.md. Sem ordem: não responder, fechar lote à mão.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (31/12/2026 13:0x)
 > 13:1x FISCAL: PARAR de escrever ao Lucas e esperar o Josué; falas literais (30/12 12:51/12:52/13:06 + 31/12 12:57/13:01/13:05) entregues ao p:gerente. NÃO registrar mais nada no FATOS.md do revisor para passar revisão (4 linhas de 31/12 13:0x já estão lá, gerente avisado). Lease liberado.
 > Lote 12:55: print do painel do atleta wemessonphb + "verifica se esse cadastro entrou como kids". Medido no volt.db: athlete_category=adulto, faixa roxa, 82 kg, sem data de nascimento nem responsável, criado 31/12 12:49, 0 lutas vinculadas (as da aula 30/12 foram todas para outros atletas). Respondido 13:0x (revisar APROVADO, julgar FAZER, HTTP 201). P1231-1 aguardando: se ele quiser que vire kids, trocar athlete_category só com o ok dele. Fato no revisor/FATOS.md.
