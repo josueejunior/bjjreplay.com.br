@@ -1,3 +1,7 @@
+# lucas-portela (BJJ Replay) — onde parei (31/12/2026 13:0x)
+> Lote 12:55: print do painel do atleta wemessonphb + "verifica se esse cadastro entrou como kids". Medido no volt.db: athlete_category=adulto, faixa roxa, 82 kg, sem data de nascimento nem responsável, criado 31/12 12:49, 0 lutas vinculadas (as da aula 30/12 foram todas para outros atletas). Respondido 13:0x (revisar APROVADO, julgar FAZER, HTTP 201). P1231-1 aguardando: se ele quiser que vire kids, trocar athlete_category só com o ok dele. Fato no revisor/FATOS.md.
+> A trava de 30/12 (Taikai / Josué humano) ficou resolvida: julgar confirmou que fio técnico pode ser respondido.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (30/12/2026 13:2x, COCHILO)
 > FEITO HOJE: 12:51:40 resumo Taikai (3 ideias: ranking/pontos por academia, raio-x da luta, pacote de câmera; sem preço/prazo) e 12:52:03 "não surgiu mais nenhum projeto aí?" enviados por ordem do Josué via p:gerente (201). 12:57 Lucas "Nada". 13:06:44 "beleza lucas" (julgador, 201). Fiscal das sessões mandou PARAR: falas literais entregues ao p:gerente.
 > TRAVA: NÃO escrever ao Lucas nem registrar FATOS p/ passar revisão até o Josué responder (Lucas pediu "o Josué humano" 08:52). Chamadas: --de at:lucas-portela.
