@@ -1,6 +1,7 @@
 # lucas-portela (BJJ Replay) — onde parei (31/12/2026 13:0x)
 > Lote 12:55: print do painel do atleta wemessonphb + "verifica se esse cadastro entrou como kids". Medido no volt.db: athlete_category=adulto, faixa roxa, 82 kg, sem data de nascimento nem responsável, criado 31/12 12:49, 0 lutas vinculadas (as da aula 30/12 foram todas para outros atletas). Respondido 13:0x (revisar APROVADO, julgar FAZER, HTTP 201). P1231-1 aguardando: se ele quiser que vire kids, trocar athlete_category só com o ok dele. Fato no revisor/FATOS.md.
 > 13:0x Lucas "A foto dele passou?": avatar_url do wemessonphb salvo (JPEG 450x800, kimono azul, faixa roxa, parede Alliance). Respondido (revisar APROVADO, 201).
+> 13:03 Lucas: "não passou, não dá para ler o rosto, tirar os vetores" (vetor é gerado no Mac dele). Respondido 13:0x: atleta troca a foto no Perfil por selfie de frente, Lucas roda os vetores de novo e avisa se leu (revisar APROVADO, 201). Ideia não oferecida ainda: checar tamanho do rosto no upload do cadastro.
 > A trava de 30/12 (Taikai / Josué humano) ficou resolvida: julgar confirmou que fio técnico pode ser respondido.
 > ANTES:
 # lucas-portela (BJJ Replay) — onde parei (30/12/2026 13:2x, COCHILO)
