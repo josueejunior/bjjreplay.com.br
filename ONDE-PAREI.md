@@ -1,3 +1,10 @@
+# lucas-portela (BJJ Replay) — onde parei (02/01/2027 ~10:0x, COCHILO)
+> FEITO HOJE: lote 09:36 Lucas "Vamos notificação segunda feira / Me lembra" = FIO JURÍDICO (cobrança Matrez Food R$ 1.800, resposta à msg do Josué 09:00). Sessão NÃO respondeu; Josué avisado na inbox; lembrete p/ o Josué seg 04/01 08:30 (agendar 20270104-0830-lembrar-josue-notificacao-matr). Toque da carteira não enviado (sem entrega medida). Conversa assumida p/ o Josué até 12:47 (calar vigia); técnico antes disso: --soltar.
+> LUCAS ESPERA DE NÓS: no técnico, prévia (prints) do botão P0101-1 "Tem algo errado com esta luta" p/ aprovar; prazo de ir ao ar é do Josué (sem data dada). No jurídico: o Josué lembrar ele seg 04/01 (é do Josué).
+> PENDENTE DELE: ok landing P1212-1 (⏰ 05/01 12:00); canal seguro avisos@ P1219-2 (Josué); prioridade Taikai P1230-1.
+> PROMESSAS COM HORA: nenhuma nossa ao Lucas. Lembrete interno seg 04/01 08:30 ao Josué.
+> PRÓXIMO: P0101-1 → teste status bjj / teste subir bjj --ref teste/problema-na-luta → api-teste.sh → cliques + print-tela → build front → lider revisar → zap imagem → publicar só com ok (cp estáticos standalone) → teste descer, apagar branch teste/problema-na-luta. Fala jurídica nova: não responder, avisar Josué.
+> ANTES:
 # lucas-portela (BJJ Replay) — onde parei (02/01/2027 09:4x)
 > Lote 09:36 Lucas "Vamos notificação segunda feira / Me lembra" = resposta à msg do PRÓPRIO Josué 09:00 (cobrar R$ 1.800 da Matrez Food na justiça). FIO JURÍDICO (TRAVA REGRAS): sessão NÃO respondeu. Josué avisado na inbox + lembrete agendado p/ ele seg 04/01 08:30 (agendar 20270104-0830-lembrar-josue-notificacao-matr). Lote fechado à mão.
 > P0101-1 segue igual ao bloco abaixo (teste na AWS pendente, nada publicado).
